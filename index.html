@@ -296,15 +296,21 @@ function drawIsoFarm(){
  c.clearRect(0,0,640,480);
  var sky=c.createLinearGradient(0,0,0,480);sky.addColorStop(0,'#bfe5ed');sky.addColorStop(.55,'#d9edcf');sky.addColorStop(1,'#a8d28b');c.fillStyle=sky;c.fillRect(0,0,640,480);
  c.fillStyle='#83bd70';c.fillRect(0,150,640,330);
- // Taman, jalan, dan bangunan dibuat kecil agar area kebun terasa lapang.
- isoDiamond(105,112,126,72,'#b9d89a','#8db879');
- c.fillStyle='#8c5a39';c.fillRect(63,76,82,47);c.fillStyle='#d99b5c';c.fillRect(69,83,70,38);
- c.fillStyle='#a94e3e';c.beginPath();c.moveTo(54,81);c.lineTo(104,48);c.lineTo(154,81);c.lineTo(104,98);c.closePath();c.fill();
- c.fillStyle='#6b432c';c.fillRect(96,96,17,25);c.fillStyle='#b9d9d1';c.fillRect(75,91,15,13);c.fillRect(119,91,13,13);
- isoDiamond(536,116,112,62,'#b9d89a','#8db879');
- c.fillStyle='#a96d43';c.fillRect(493,83,86,45);c.fillStyle='#e0b879';c.fillRect(500,90,72,37);
- c.fillStyle='#76513a';c.beginPath();c.moveTo(486,88);c.lineTo(536,57);c.lineTo(587,88);c.lineTo(536,103);c.closePath();c.fill();
- c.fillStyle='#e8d7a5';c.fillRect(520,104,14,24);c.fillRect(543,100,15,15);
+ // Bangunan kecil bergaya isometrik dengan sisi dan atap ber-volume.
+ function isoBuilding(x,y,w,d,h,front,side,roof){
+  var a={x:x-w/2,y:y-d/2},b={x:x+w/2,y:y-d/2},cc={x:x+w/2,y:y+d/2},dd={x:x-w/2,y:y+d/2};
+  c.fillStyle='rgba(43,66,39,.2)';isoDiamond(x,y+4,w+15,d+12,'rgba(43,66,39,.2)');
+  c.fillStyle=side;c.beginPath();c.moveTo(b.x,b.y-h);c.lineTo(cc.x,cc.y-h);c.lineTo(cc.x,cc.y);c.lineTo(b.x,b.y);c.closePath();c.fill();
+  c.fillStyle=front;c.beginPath();c.moveTo(a.x,a.y-h);c.lineTo(b.x,b.y-h);c.lineTo(b.x,b.y);c.lineTo(a.x,a.y);c.closePath();c.fill();
+  c.fillStyle=roof;c.beginPath();c.moveTo(x-w/2-8,y-d/2-h+4);c.lineTo(x,y-d/2-h-19);c.lineTo(x+w/2+8,y-d/2-h+4);c.lineTo(x,y+d/2-h+4);c.closePath();c.fill();
+  c.strokeStyle='rgba(75,54,35,.35)';c.lineWidth=1;c.stroke();
+  c.fillStyle='#68452e';c.fillRect(x-6,y-22,12,22);
+  c.fillStyle='#b9e0dc';c.fillRect(x-w/2+10,y-27,11,10);c.fillRect(x+14,y-27,11,10);
+ }
+ isoDiamond(105,130,142,78,'#b9d89a','#8db879');
+ isoBuilding(105,116,66,42,38,'#d99b5c','#a96d43','#a94e3e');
+ isoDiamond(536,135,130,72,'#b9d89a','#8db879');
+ isoBuilding(536,119,78,48,43,'#e0b879','#a96d43','#76513a');
  // Kolam kecil dan pepohonan di pinggir peta.
  isoDiamond(570,215,82,43,'#5caec1','#d7d4a8');isoDiamond(570,211,68,34,'#78d2dc','#b9e6df');
  [[35,220],[605,330],[82,390],[555,405]].forEach(function(p,i){
@@ -327,7 +333,7 @@ function drawIsoFarm(){
   if(directPlotTarget&&directPlotTarget.x===xx&&directPlotTarget.y===yy)isoDiamond(q.x,q.y,48,27,'rgba(255,240,120,.2)','#fff2a1');
  }
  st.decor.forEach(function(d){var q=isoPoint(d.x,d.y);c.font='20px serif';c.textAlign='center';c.fillText(decor[d.kind].e,q.x,q.y-12)});
- st.animals.forEach(function(a,i){var ax=487+(i%3)*39,ay=155+Math.floor(i/3)*32+Math.sin(visualTick*.04+i)*2;c.font='22px serif';c.textAlign='center';c.fillText(animals[a.kind].e,ax,ay);if(a.ready)c.fillText('✨',ax+12,ay-12)});
+ st.animals.forEach(function(a,i){var ax=488+(i%3)*27,ay=174+Math.floor(i/3)*25+Math.sin(visualTick*.04+i)*1.5;c.fillStyle='rgba(55,75,42,.16)';c.beginPath();c.ellipse(ax,ay+5,10,3,0,0,Math.PI*2);c.fill();c.font='19px serif';c.textAlign='center';c.fillText(animals[a.kind].e,ax,ay);if(a.ready){c.font='11px serif';c.fillText('✨',ax+10,ay-9)}});
  chickens.forEach(function(ch,i){var q=isoPoint(Math.max(0,Math.min(7,ch.x/80)),Math.max(0,Math.min(4,ch.y/80)));c.font='17px serif';c.textAlign='center';c.fillText('🐔',q.x,q.y-7)});
  var player=isoPoint(st.player.x,st.player.y);c.fillStyle='rgba(40,60,35,.22)';c.beginPath();c.ellipse(player.x,player.y+8,10,4,0,0,Math.PI*2);c.fill();pixelFarmer(player.x,player.y-4);
  c.fillStyle='rgba(255,250,232,.92)';c.fillRect(12,12,155,29);c.fillStyle='#42633c';c.font='bold 13px system-ui';c.textAlign='left';c.fillText('🌻 KEBUN CERIA',24,31);
