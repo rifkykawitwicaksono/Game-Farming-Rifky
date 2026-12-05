@@ -2,12 +2,12 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kebun Ceria 2.0</title>
+<title>Kebun Ceria 3.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eaf2dc;color:#304b34;font-family:system-ui, sans-serif}header{background:#477b4e;color:white;text-align:center;padding:12px;border-bottom:5px solid #315b39}h1{margin:0;font-size:clamp(22px,4vw,32px)}header p{margin:4px 0 0;font-size:13px}main{max-width:1100px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}.panel{background:#fff8e8;border:3px solid #b9cda2;border-radius:15px;padding:12px}.stats,.row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}.stat{background:#f1e5c7;padding:7px 10px;border-radius:10px;font-size:13px;font-weight:bold}#wrap{background:#8ebd69;border:5px solid #795338;border-radius:14px;padding:5px}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none;border-radius:7px}.row{margin-top:9px}button{border:0;border-radius:10px;padding:9px 11px;background:#e7edda;color:#304b34;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #b5c4a5;font-size:13px}button:active{transform:translateY(2px)}button.active{background:#f4c451;outline:2px solid #d69c2b}#msg{margin-top:9px;background:#f1e5c7;border-radius:10px;padding:9px;min-height:42px;font-size:13px}.side{display:flex;flex-direction:column;gap:10px}h2{font-size:17px;margin:1px 0 7px}.small{font-size:12px;line-height:1.45;color:#63745c}.item{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px 0;border-bottom:1px dashed #d4d7bd;font-size:13px}.item button{padding:6px 8px}#bag{font-size:13px;line-height:1.8}.move{display:grid;grid-template-columns:repeat(3,44px);gap:5px;justify-content:center;margin-top:8px}.move button{height:40px;padding:0;font-size:18px;touch-action:none}progress{width:100%;height:12px;accent-color:#5c9a54}footer{text-align:center;color:#63745c;font-size:12px;padding:5px 12px 20px}@media(max-width:780px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}}@media(max-width:440px){main{padding:7px}.side{grid-template-columns:1fr}.side .panel:first-child{grid-column:auto}.row button{flex:1 1 28%}}
 </style></head>
 <body>
-<header><h1>🌻 Kebun Ceria 2.0</h1><p>Jelajahi kebun, rawat tanaman, pelihara hewan, dan bangun kebun impianmu!</p></header>
+<header><h1>🌻 Kebun Ceria 3.0</h1><p>Jelajahi kebun, rawat tanaman, pelihara hewan, dan bangun kebun impianmu!</p></header>
 <main><section>
 <div class="stats"><div class="stat">💰 <span id="coins">100</span></div><div class="stat">📅 Hari <span id="day">1</span></div><div class="stat">⭐ Lv <span id="level">1</span></div><div class="stat">✨ XP <span id="xp">0</span>/<span id="need">30</span></div><div class="stat">🌤️ <span id="weather">Cerah</span></div></div>
 <div id="wrap"><canvas id="game" width="640" height="480" aria-label="Kebun permainan"></canvas></div>
@@ -20,7 +20,7 @@
 <div class="panel"><h2>🐓 Peternakan</h2><div id="animals"></div><div class="small">Gunakan alat Pakan di depan hewan. Gunakan Panen untuk mengambil produk yang siap.</div></div>
 <div class="panel"><h2>🎒 Tas</h2><div id="bag"></div><h3>Progres level</h3><progress id="bar" value="0" max="30"></progress></div>
 <div class="panel"><h2>🏡 Dekorasi</h2><div id="decor"></div></div>
-</aside></main><footer>Kebun Ceria 2.0 • Satu file HTML • Tidak perlu internet, API, atau server.</footer>
+<div class="panel"><h2>🏘️ Desa & Petualangan</h2><div class="small">Kunjungi desa, temui warga, dan memancing. Kebunmu tetap tersimpan seperti biasa.</div><div class="row"><button id="villageBtn">🏘️ Pergi ke desa</button><button id="farmBtn">🌻 Kembali ke kebun</button></div><div class="row"><button id="talkBtn">💬 Bicara dengan warga</button><button id="fishBtn">🎣 Memancing</button></div><h3>📜 Misi harian</h3><div id="questText" class="small"></div><div class="row"><button id="claimQuestBtn">🎁 Ambil hadiah</button></div><div id="adventureMsg" class="small">Selesaikan misi untuk mendapat koin dan XP.</div></div></aside></main><footer>Kebun Ceria 3.0 • Satu file HTML • Tidak perlu internet, API, atau server.</footer>
 <script>
 (function(){
 var cv=document.getElementById('game'),c=cv.getContext('2d'),S=80,COLS=8,ROWS=5;
@@ -64,6 +64,41 @@ window.addEventListener('keydown',key);
 document.querySelectorAll('[data-dir]').forEach(function(b){var vec={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},v=vec[b.dataset.dir],timer;function start(e){e.preventDefault();move(v[0],v[1]);timer=setInterval(function(){move(v[0],v[1])},180)}function stop(){clearInterval(timer)}b.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,stop)})});
 document.querySelectorAll('[data-tool]').forEach(function(b){b.onclick=function(){tool=b.dataset.tool;st.tool=tool;document.querySelectorAll('[data-tool]').forEach(function(x){x.classList.toggle('active',x===b)});say('Alat '+b.textContent+' dipilih. Dekati petak lalu tekan Spasi / Enter.');save()}});
 $('sell').onclick=sell;$('sleep').onclick=sleep;$('save').onclick=function(){save(true)};$('reset').onclick=function(){if(confirm('Mulai ulang kebun? Simpanan lama akan diganti.')){st=fresh();tool='hoe';refresh();draw();save();say('Kebun baru dimulai!')}};
+
+/* Kebun Ceria 3.0: tambahan desa, warga, memancing, dan misi tanpa menghapus sistem lama. */
+var worldMode='farm';
+if(!st.adventure){st.adventure={talk:0,fish:0,harvest:0,claimed:false};}
+if(typeof st.bag.fish!=='number')st.bag.fish=0;
+var oldDraw=draw,oldRefresh=refresh,oldAction=action,oldSleep=sleep,oldSell=sell;
+function questUpdate(){
+ var q=st.adventure,done=q.harvest>=2&&q.fish>=1&&q.talk>=1;
+ $('questText').innerHTML='🥕 Panen: <b>'+Math.min(q.harvest,2)+'/2</b><br>🎣 Ikan: <b>'+Math.min(q.fish,1)+'/1</b><br>💬 Bicara: <b>'+Math.min(q.talk,1)+'/1</b><br>'+(done?'✨ Misi selesai! Ambil hadiahmu.':'Selesaikan semua target hari ini.');
+ $('claimQuestBtn').disabled=!done||q.claimed;
+ $('claimQuestBtn').textContent=q.claimed?'✅ Hadiah sudah diambil':'🎁 Ambil hadiah (50 koin + 15 XP)';
+}
+draw=function(){
+ oldDraw();
+ if(worldMode==='village'){
+  c.fillStyle='#b8d9a0';c.fillRect(0,0,640,480);
+  c.fillStyle='#e8c98f';c.fillRect(0,185,640,125);
+  c.fillStyle='#78b9d5';c.fillRect(0,350,640,130);
+  c.fillStyle='#d4b477';c.fillRect(0,370,640,12);
+  for(var i=0;i<3;i++){var hx=45+i*205;c.fillStyle='#b66d4d';c.fillRect(hx,90,125,95);c.fillStyle='#704b38';c.beginPath();c.moveTo(hx-12,92);c.lineTo(hx+62,35);c.lineTo(hx+138,92);c.fill();c.fillStyle='#f4e5bd';c.fillRect(hx+48,125,30,60);c.fillRect(hx+12,112,24,24);c.fillRect(hx+88,112,24,24);}
+  c.font='bold 18px system-ui';c.fillStyle='#355d39';c.textAlign='center';c.fillText('DESA KEBUN CERIA',320,25);
+  c.font='34px serif';c.fillText('🧑‍🌾',320,255);c.font='28px serif';c.fillText('👩‍🌾',155,220);c.fillText('🧔',470,220);c.fillText('🧒',265,140);
+  c.font='13px system-ui';c.fillStyle='#355d39';c.fillText('Mira',155,238);c.fillText('Pak Tani',470,238);c.fillText('Sungai ikan 🐟',320,410);
+ }
+};
+refresh=function(){oldRefresh();$('bag').innerHTML+=' <br>🐟 Ikan: <b>'+st.bag.fish+'</b>';questUpdate();};
+action=function(){var before=0;Object.keys(crops).forEach(function(k){before+=st.bag[k]||0});oldAction();var after=0;Object.keys(crops).forEach(function(k){after+=st.bag[k]||0});if(after>before){st.adventure.harvest+=after-before;questUpdate();save(false)}};
+sleep=function(){oldSleep();st.adventure={talk:0,fish:0,harvest:0,claimed:false};questUpdate();save(false)};
+sell=function(){var fish=st.bag.fish||0;if(fish){st.bag.carrot=(st.bag.carrot||0)+fish;st.bag.fish=0;oldSell();st.coins+=fish*5;refresh();save(false);say('Ikan dan hasil kebun berhasil dijual! Bonus penjualan ikan sudah ditambahkan. 🐟')}else oldSell()};
+$('villageBtn').onclick=function(){worldMode='village';draw();say('Selamat datang di desa! Temui Mira dan Pak Tani, atau coba memancing di sungai.')};
+$('farmBtn').onclick=function(){worldMode='farm';draw();say('Kamu kembali ke kebun. Semua tanaman dan hewan tetap seperti semula.')};
+$('talkBtn').onclick=function(){if(worldMode!=='village')return say('Pergi ke desa dulu untuk menemui warga.');st.adventure.talk=Math.max(1,st.adventure.talk);$('adventureMsg').textContent='Mira: Hai! Semangat berkebun, ya! Pak Tani: Coba pancing ikan di sungai. 💚';questUpdate();save(false)};
+$('fishBtn').onclick=function(){if(worldMode!=='village')return say('Pergi ke desa dulu. Sungai ada di sana.');if(Math.random()<.82){st.bag.fish=(st.bag.fish||0)+1;st.adventure.fish=Math.max(1,st.adventure.fish);$('adventureMsg').textContent='🎉 Kamu mendapat 1 ikan! Ikan bisa dijual bersama hasil kebun.';say('Berhasil memancing 1 ikan! 🐟')}else{$('adventureMsg').textContent='Ikan belum menggigit. Coba lagi!';say('Belum dapat ikan. Coba sekali lagi!')}refresh();save(false)};
+$('claimQuestBtn').onclick=function(){var q=st.adventure;if(!(q.harvest>=2&&q.fish>=1&&q.talk>=1)||q.claimed)return;q.claimed=true;st.coins+=50;addXP(15);$('adventureMsg').textContent='Hadiah misi diterima: 50 koin dan 15 XP. Hebat!';questUpdate();save(false);say('Misi harian selesai! Kamu mendapat 50 koin dan 15 XP. 🎁')};
+
 refresh();document.querySelectorAll('[data-tool]').forEach(function(b){b.classList.toggle('active',b.dataset.tool===tool)});draw();setInterval(function(){save(false)},12000);
 })();
 </script></body></html>
