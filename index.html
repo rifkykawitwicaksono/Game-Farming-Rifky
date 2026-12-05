@@ -20,7 +20,7 @@
 <div class="panel"><h2>🐓 Peternakan</h2><div id="animals"></div><div class="small">Gunakan alat Pakan di depan hewan. Gunakan Panen untuk mengambil produk yang siap.</div></div>
 <div class="panel"><h2>🎒 Tas</h2><div id="bag"></div><h3>Progres level</h3><progress id="bar" value="0" max="30"></progress></div>
 <div class="panel"><h2>🏡 Dekorasi</h2><div id="decor"></div></div>
-<div class="panel"><h2>🏘️ Desa & Petualangan</h2><div class="small">Kunjungi desa, temui warga, dan memancing. Kebunmu tetap tersimpan seperti biasa.</div><div class="row"><button id="villageBtn">🏘️ Pergi ke desa</button><button id="farmBtn">🌻 Kembali ke kebun</button></div><div class="row"><button id="talkBtn">💬 Bicara dengan warga</button><button id="fishBtn">🎣 Memancing</button></div><h3>📜 Misi harian</h3><div id="questText" class="small"></div><div class="row"><button id="claimQuestBtn">🎁 Ambil hadiah</button></div><div id="adventureMsg" class="small">Selesaikan misi untuk mendapat koin dan XP.</div></div></aside></main><footer>Kebun Ceria 3.0 • Satu file HTML • Tidak perlu internet, API, atau server.</footer>
+<div class="panel"><h2>🏘️ Desa & Petualangan</h2><div class="small">Kunjungi desa, temui warga, dan memancing. Kebunmu tetap tersimpan seperti biasa.</div><div class="row"><button id="villageBtn">🏘️ Pergi ke desa</button><button id="farmBtn">🌻 Kembali ke kebun</button></div><div class="row"><button id="talkBtn">💬 Bicara dengan warga</button><button id="fishBtn">🎣 Memancing</button></div><div class="row"><button id="forestBtn">🌲 Jelajah hutan</button><button id="mineBtn">⛏️ Masuk tambang</button></div><div class="row"><button id="gatherBtn">🪓 Kumpulkan bahan</button></div><h3>📜 Misi harian</h3><div id="questText" class="small"></div><div class="row"><button id="claimQuestBtn">🎁 Ambil hadiah</button></div><div id="adventureMsg" class="small">Selesaikan misi untuk mendapat koin dan XP.</div></div></aside></main><footer>Kebun Ceria 3.0 • Satu file HTML • Tidak perlu internet, API, atau server.</footer>
 <script>
 (function(){
 var cv=document.getElementById('game'),c=cv.getContext('2d'),S=80,COLS=8,ROWS=5;
@@ -68,6 +68,8 @@ $('sell').onclick=sell;$('sleep').onclick=sleep;$('save').onclick=function(){sav
 /* Kebun Ceria 3.0: tambahan desa, warga, memancing, dan misi tanpa menghapus sistem lama. */
 var worldMode='farm';
 if(!st.adventure){st.adventure={talk:0,fish:0,harvest:0,claimed:false};}
+if(typeof st.adventure.wood!=='number')st.adventure.wood=0;
+if(typeof st.adventure.stone!=='number')st.adventure.stone=0;
 if(typeof st.bag.fish!=='number')st.bag.fish=0;
 var oldDraw=draw,oldRefresh=refresh,oldAction=action,oldSleep=sleep,oldSell=sell;
 function questUpdate(){
@@ -112,15 +114,47 @@ draw=function(){
   c.fillStyle='#fff8e8';c.fillRect(8,8,624,30);c.fillStyle='#355d39';c.font='bold 14px system-ui';c.fillText('🏘️ DESA KEBUN CERIA  •  Jelajahi, ngobrol, dan memancing',320,28);
  }
 };
-refresh=function(){oldRefresh();$('bag').innerHTML+=' <br>🐟 Ikan: <b>'+st.bag.fish+'</b>';questUpdate();};
+refresh=function(){oldRefresh();$('bag').innerHTML+=' <br>🐟 Ikan: <b>'+st.bag.fish+'</b><br>🪵 Kayu: <b>'+st.adventure.wood+'</b><br>🪨 Batu: <b>'+st.adventure.stone+'</b>';questUpdate();};
 action=function(){var before=0;Object.keys(crops).forEach(function(k){before+=st.bag[k]||0});oldAction();var after=0;Object.keys(crops).forEach(function(k){after+=st.bag[k]||0});if(after>before){st.adventure.harvest+=after-before;questUpdate();save(false)}};
 sleep=function(){oldSleep();st.adventure={talk:0,fish:0,harvest:0,claimed:false};questUpdate();save(false)};
-sell=function(){var fish=st.bag.fish||0;if(fish){st.bag.carrot=(st.bag.carrot||0)+fish;st.bag.fish=0;oldSell();st.coins+=fish*5;refresh();save(false);say('Ikan dan hasil kebun berhasil dijual! Bonus penjualan ikan sudah ditambahkan. 🐟')}else oldSell()};
+sell=function(){var fish=st.bag.fish||0;if(fish){st.bag.fish=0;st.coins+=fish*5;oldSell();say('Ikan berhasil dijual dengan harga 5 koin per ekor. 🐟')}else oldSell()};
 $('villageBtn').onclick=function(){worldMode='village';draw();say('Selamat datang di desa! Temui Mira dan Pak Tani, atau coba memancing di sungai.')};
 $('farmBtn').onclick=function(){worldMode='farm';draw();say('Kamu kembali ke kebun. Semua tanaman dan hewan tetap seperti semula.')};
 $('talkBtn').onclick=function(){if(worldMode!=='village')return say('Pergi ke desa dulu untuk menemui warga.');st.adventure.talk=Math.max(1,st.adventure.talk);$('adventureMsg').textContent='Mira: Hai! Semangat berkebun, ya! Pak Tani: Coba pancing ikan di sungai. 💚';questUpdate();save(false)};
 $('fishBtn').onclick=function(){if(worldMode!=='village')return say('Pergi ke desa dulu. Sungai ada di sana.');if(Math.random()<.82){st.bag.fish=(st.bag.fish||0)+1;st.adventure.fish=Math.max(1,st.adventure.fish);$('adventureMsg').textContent='🎉 Kamu mendapat 1 ikan! Ikan bisa dijual bersama hasil kebun.';say('Berhasil memancing 1 ikan! 🐟')}else{$('adventureMsg').textContent='Ikan belum menggigit. Coba lagi!';say('Belum dapat ikan. Coba sekali lagi!')}refresh();save(false)};
 $('claimQuestBtn').onclick=function(){var q=st.adventure;if(!(q.harvest>=2&&q.fish>=1&&q.talk>=1)||q.claimed)return;q.claimed=true;st.coins+=50;addXP(15);$('adventureMsg').textContent='Hadiah misi diterima: 50 koin dan 15 XP. Hebat!';questUpdate();save(false);say('Misi harian selesai! Kamu mendapat 50 koin dan 15 XP. 🎁')};
+/* Area petualangan tambahan: hutan dan tambang. */
+var adventureDraw=draw;
+function drawExploreScene(kind){
+ c.clearRect(0,0,640,480);
+ if(kind==='forest'){
+  c.fillStyle='#6fa65d';c.fillRect(0,0,640,480);
+  for(var fy=0;fy<480;fy+=40)for(var fx=0;fx<640;fx+=40){if((fx+fy)%120===0){c.fillStyle='rgba(220,245,166,.12)';c.fillRect(fx,fy,40,40)}}
+  c.fillStyle='#bd9a67';c.fillRect(280,0,78,480);c.fillStyle='#d4b27c';for(var py2=10;py2<480;py2+=45)c.fillRect(314,py2,8,22);
+  for(var ti=0;ti<14;ti++){var tx=(ti*97+31)%610+15,ty=(ti*67+25)%410+25;c.fillStyle='#765038';c.fillRect(tx-7,ty+12,14,35);c.fillStyle='#286a3e';c.fillRect(tx-25,ty-12,50,38);c.fillStyle='#459451';c.fillRect(tx-18,ty-25,36,25);c.fillStyle='#83bd60';c.fillRect(tx-7,ty-18,12,10)}
+  c.font='30px serif';c.textAlign='center';c.fillText('🍄',130,330);c.fillText('🪵',470,370);c.fillText('🫐',520,160);
+  c.fillStyle='#fff8e8';c.fillRect(8,8,624,32);c.fillStyle='#355d39';c.font='bold 15px system-ui';c.fillText('🌲 HUTAN TEDUH  •  Cari kayu dan bahan alam',320,29);
+ }else{
+  c.fillStyle='#65564a';c.fillRect(0,0,640,480);
+  for(var my=0;my<480;my+=32)for(var mx=0;mx<640;mx+=32){c.fillStyle=((mx+my)/32)%2?'#746354':'#6a5b4e';c.fillRect(mx,my,30,30)}
+  c.fillStyle='#493c34';c.fillRect(80,95,480,310);c.fillStyle='#92785f';c.fillRect(100,115,440,270);
+  for(var ri=0;ri<18;ri++){var rx=(ri*83+45)%520+60,ry=(ri*59+35)%290+90;c.font='24px serif';c.fillStyle='#eee0c2';c.fillText(ri%3===0?'💎':(ri%2?'🪨':'✨'),rx,ry)}
+  c.fillStyle='#8a603d';c.fillRect(280,370,80,55);c.fillStyle='#c99a60';c.fillRect(288,378,64,39);
+  c.fillStyle='#fff8e8';c.fillRect(8,8,624,32);c.fillStyle='#355d39';c.font='bold 15px system-ui';c.textAlign='center';c.fillText('⛏️ TAMBANG BATU  •  Cari batu dan kristal',320,29);
+ }
+ var px=st.player.x*80+40,py=st.player.y*80+104;c.font='36px serif';c.textAlign='center';c.fillText('🧑‍🌾',px,py+7);
+ c.fillStyle='#fff8e8';c.fillRect(8,445,624,25);c.fillStyle='#355d39';c.font='bold 13px system-ui';c.textAlign='left';c.fillText('Gunakan tombol arah untuk menjelajah, lalu tekan Kumpulkan bahan.',17,462);
+}
+draw=function(){if(worldMode==='forest'||worldMode==='mine')drawExploreScene(worldMode);else adventureDraw()};
+$('forestBtn').onclick=function(){worldMode='forest';draw();say('Kamu memasuki hutan. Tekan Kumpulkan bahan untuk mencari kayu dan bahan alam.')};
+$('mineBtn').onclick=function(){worldMode='mine';draw();say('Kamu memasuki tambang. Tekan Kumpulkan bahan untuk mencari batu dan kristal.')};
+$('gatherBtn').onclick=function(){
+ if(worldMode==='forest'){var wood=1+(Math.random()<.35?1:0);st.adventure.wood+=wood;addXP(2);say('Kamu mengumpulkan '+wood+' kayu dari hutan. 🪵')}
+ else if(worldMode==='mine'){var stone=1+(Math.random()<.3?1:0);st.adventure.stone+=stone;addXP(3);say('Kamu menemukan '+stone+' batu di tambang. 🪨')}
+ else return say('Pergi ke hutan atau tambang dulu.');
+ refresh();save(false);draw();
+};
+
 
 refresh();document.querySelectorAll('[data-tool]').forEach(function(b){b.classList.toggle('active',b.dataset.tool===tool)});draw();setInterval(function(){save(false)},12000);
 })();
