@@ -144,9 +144,9 @@ draw=function(){
   c.fillStyle='#fff8e8';c.fillRect(8,8,624,30);c.fillStyle='#355d39';c.font='bold 14px system-ui';c.fillText('🏘️ DESA KEBUN CERIA  •  Jelajahi, ngobrol, dan memancing',320,28);
  }
 };
-refresh=function(){oldRefresh();$('bag').innerHTML+=' <br>🐟 Ikan: <b>'+st.bag.fish+'</b><br>🪵 Kayu: <b>'+st.adventure.wood+'</b><br>🪨 Batu: <b>'+st.adventure.stone+'</b><br>🪚 Papan: <b>'+st.adventure.crafted.plank+'</b><br>🧱 Bata: <b>'+st.adventure.crafted.brick+'</b><br>🏮 Lampu: <b>'+st.adventure.crafted.lamp+'</b>';questUpdate();craftRefresh();};
+refresh=function(){oldRefresh();$('bag').innerHTML+=' <br>🐟 Ikan: <b>'+st.bag.fish+'</b><br>🪵 Kayu: <b>'+st.adventure.wood+'</b><br>🪨 Batu: <b>'+st.adventure.stone+'</b><br>🪚 Papan: <b>'+st.adventure.crafted.plank+'</b><br>🧱 Bata: <b>'+st.adventure.crafted.brick+'</b><br>🏮 Lampu: <b>'+st.adventure.crafted.lamp+'</b>';questUpdate();craftRefresh();if(typeof updateEventText==='function')updateEventText();};
 action=function(){var before=0;Object.keys(crops).forEach(function(k){before+=st.bag[k]||0});oldAction();var after=0;Object.keys(crops).forEach(function(k){after+=st.bag[k]||0});if(after>before){st.adventure.harvest+=after-before;questUpdate();save(false)}};
-sleep=function(){oldSleep();st.adventure={talk:0,fish:0,harvest:0,claimed:false};questUpdate();save(false)};
+sleep=function(){oldSleep();st.adventure.talk=0;st.adventure.fish=0;st.adventure.harvest=0;st.adventure.claimed=false;questUpdate();if(typeof updateEventText==='function')updateEventText();save(false)};
 sell=function(){var fish=st.bag.fish||0,crafted=st.adventure.crafted,extra=fish*5+crafted.plank*8+crafted.brick*10+crafted.lamp*35;if(fish)st.bag.fish=0;crafted.plank=0;crafted.brick=0;crafted.lamp=0;oldSell();if(extra){st.coins+=extra;refresh();save(false);say('Ikan dan barang kerajinan juga berhasil dijual. Bonus '+extra+' koin! 🪙')}};
 $('villageBtn').onclick=function(){worldMode='village';draw();say('Selamat datang di desa! Temui Mira dan Pak Tani, atau coba memancing di sungai.')};
 $('farmBtn').onclick=function(){worldMode='farm';draw();say('Kamu kembali ke kebun. Semua tanaman dan hewan tetap seperti semula.')};
