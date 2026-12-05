@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kebun Ceria - Game Bertani</title>
+<style>
+:root{--green:#386b43;--cream:#fff5dc;--brown:#795338;--gold:#f5c451}
+*{box-sizing:border-box}
+body{margin:0;background:#e8f2d9;color:#2e4932;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#477b4e;color:#fff;padding:12px 16px;text-align:center;border-bottom:5px solid #315b39}
+header h1{margin:0;font-size:clamp(22px,4vw,32px)} header p{margin:3px 0 0;font-size:13px}
+main{max-width:1000px;margin:0 auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}
+.panel{background:#fffaf0;border:3px solid #b7c99c;border-radius:16px;padding:12px;box-shadow:0 3px 0 #c5d5b1}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.stat{background:#f3e7c8;border-radius:12px;padding:7px 10px;font-weight:700;font-size:14px}
+#farmWrap{background:#91bf6c;border:5px solid #795338;border-radius:14px;padding:7px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;touch-action:manipulation;image-rendering:pixelated;cursor:pointer;border-radius:7px}
+.toolbar,.seedbar{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+button{border:0;border-radius:10px;padding:10px 12px;background:#e8edda;color:#2e4932;font-weight:700;cursor:pointer;font-size:14px;box-shadow:0 3px 0 #b5c4a5}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #b5c4a5}
+button.active{background:#f5c451;outline:3px solid #d69c2b}
+button:disabled{opacity:.45;cursor:not-allowed}
+h2{font-size:18px;margin:2px 0 9px}
+h3{font-size:15px;margin:12px 0 6px}
+.side{display:flex;flex-direction:column;gap:12px}
+.croprow{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 0;border-bottom:1px dashed #d6d8bd;font-size:14px}
+.croprow button{padding:6px 9px}
+#message{min-height:44px;background:#f3e7c8;border-radius:10px;padding:9px;margin-top:10px;font-size:13px}
+.small{font-size:12px;color:#62765b;line-height:1.45}
+progress{width:100%;height:13px;accent-color:#5c9a54}
+#inventory{font-size:13px;line-height:1.8}
+footer{text-align:center;padding:8px 12px 20px;color:#62765b;font-size:12px}
+@media(max-width:760px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}}
+@media(max-width:430px){main{padding:8px}.side{grid-template-columns:1fr}.side .panel:first-child{grid-column:auto}.toolbar button{flex:1 1 28%}.seedbar button{flex:1 1 28%}}
+</style>
+</head>
+<body>
+<header><h1>🌻 Kebun Ceria 🌱</h1><p>Tanam, rawat, panen, lalu kembangkan kebun impianmu!</p></header>
+<main>
+<section>
+ <div class="stats">
+  <div class="stat">💰 <span id="coins">80</span> koin</div>
+  <div class="stat">📅 Hari <span id="day">1</span></div>
+  <div class="stat">⭐ Level <span id="level">1</span></div>
+  <div class="stat">✨ XP <span id="xp">0</span>/<span id="xpnext">30</span></div>
+ </div>
+ <div id="farmWrap"><canvas id="farm" width="600" height="480" aria-label="Lahan pertanian"></canvas></div>
+ <div class="toolbar" id="tools">
+  <button data-tool="hoe" class="active">🪓 Cangkul</button>
+  <button data-tool="plant">🌱 Tanam</button>
+  <button data-tool="water">💧 Siram</button>
+  <button data-tool="harvest">🧺 Panen</button>
+ </div>
+ <div class="seedbar" id="seeds"></div>
+ <div id="message">Selamat datang! Pilih cangkul, lalu ketuk petak rumput untuk mulai berkebun.</div>
+ <div class="toolbar">
+  <button id="sell">🪙 Jual semua hasil panen</button>
+  <button id="nextday">🌙 Tidur &amp; hari berikutnya</button>
+ </div>
+ <p class="small">Cara main: pilih alat, lalu ketuk petak kebun. Tanaman tumbuh saat kamu menyiram dan berganti hari. Tanaman yang sudah matang bisa dipanen.</p>
+</section>
+<aside class="side">
+ <div class="panel">
+  <h2>🏪 Toko Bibit</h2>
+  <div class="small">Beli bibit dengan koin. Pilih bibit di sini, lalu gunakan alat Tanam di petak yang sudah dicangkul.</div>
+  <div id="shop"></div>
+ </div>
+ <div class="panel">
+  <h2>🎒 Tas Panen</h2>
+  <div id="inventory">Belum ada hasil panen.</div>
+ </div>
+ <div class="panel">
+  <h2>📖 Panduan Kebun</h2>
+  <div class="small">• Cangkul: ubah rumput jadi tanah siap tanam.<br>• Tanam: gunakan bibit yang kamu punya.<br>• Siram: bantu tanaman tumbuh.<br>• Panen: ambil tanaman yang sudah matang.<br>• Jual: tukar hasil panen menjadi koin.<br>• Naik level dengan mendapatkan XP.</div>
+  <h3>Progres level</h3><progress id="xpbar" value="0" max="30"></progress>
+ </div>
+</aside>
+</main>
+<footer>Game mini ini berjalan langsung di browser dan tidak membutuhkan internet atau akun.</footer>
+<script>
+(()=>{
+const canvas=document.getElementById('farm'),ctx=canvas.getContext('2d');
+const cols=6,rows=4,tile=100,offsetX=0,offsetY=40;
+const crops={
+ wortel:{name:'Wortel',emoji:'🥕',seed:5,price:13,grow:2},
+ tomat:{name:'Tomat',emoji:'🍅',seed:8,price:20,grow:3},
+ jagung:{name:'Jagung',emoji:'🌽',seed:12,price:30,grow:4},
+ stroberi:{name:'Stroberi',emoji:'🍓',seed:15,price:40,grow:4}
+};
+let coins=80,day=1,level=1,xp=0,tool='hoe',selected='wortel';
+let inventory={wortel:0,tomat:0,jagung:0,stroberi:0};
+let seeds={wortel:3,tomat:0,jagung:0,stroberi:0};
+let plots=Array.from({length:rows},()=>Array.from({length:cols},()=>({tilled:false,crop:null,wet:false})));
+const $=id=>document.getElementById(id);
+function say(t){$('message').textContent=t}
+function addXP(n){xp+=n;while(xp>=level*30){xp-=level*30;level++;say('Hebat! Kamu naik ke level '+level+'! 🌟')}update()}
+function update(){
+ $('coins').textContent=coins;$('day').textContent=day;$('level').textContent=level;$('xp').textContent=xp;$('xpnext').textContent=level*30;
+ $('xpbar').max=level*30;$('xpbar').value=xp;
+ $('inventory').innerHTML=Object.keys(crops).map(k=>`${crops[k].emoji} ${crops[k].name}: <b>${inventory[k]}</b>`).join('<br>');
+ $('seeds').innerHTML=Object.keys(crops).map(k=>`<button data-seed="${k}" class="${selected===k?'active':''}">${crops[k].emoji} ${crops[k].name} (${seeds[k]})</button>`).join('');
+ $('shop').innerHTML=Object.keys(crops).map(k=>`<div class="croprow"><span>${crops[k].emoji} ${crops[k].name}<br><small>${crops[k].grow} hari • jual ${crops[k].price} koin</small></span><button data-buy="${k}">Beli ${crops[k].seed}🪙</button></div>`).join('');
+ document.querySelectorAll('[data-seed]').forEach(b=>b.onclick=()=>{selected=b.dataset.seed;update();say('Bibit '+crops[selected].name+' dipilih. Gunakan alat Tanam.')});
+ document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy));
+}
+function buy(k){let c=crops[k];if(coins<c.seed){say('Koin belum cukup untuk membeli bibit '+c.name+'.');return}coins-=c.seed;seeds[k]++;selected=k;update();say('Berhasil membeli 1 bibit '+c.name+'!')}
+function draw(){
+ ctx.clearRect(0,0,600,480);
+ // halaman rumput
+ ctx.fillStyle='#9bc979';ctx.fillRect(0,0,600,480);
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+  let p=plots[y][x],px=x*100,py=y*100+40;
+  ctx.fillStyle=((x+y)%2?'#91bd70':'#9bc979');ctx.fillRect(px,py,100,100);
+  ctx.strokeStyle='#78a65d';ctx.lineWidth=2;ctx.strokeRect(px+1,py+1,98,98);
+  if(p.tilled){ctx.fillStyle='#986b45';ctx.fillRect(px+7,py+7,86,86);ctx.strokeStyle='#70482f';ctx.lineWidth=3;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(px+15,py+20+i*19);ctx.lineTo(px+85,py+20+i*19);ctx.stroke()}}
+  if(p.wet){ctx.fillStyle='rgba(77,164,205,.30)';ctx.fillRect(px+7,py+7,86,86)}
+  if(p.crop){
+   let c=p.crop,ready=c.age>=crops[c.kind].grow;
+   ctx.font='43px serif';ctx.textAlign='center';ctx.fillText(ready?crops[c.kind].emoji:'🌱',px+50,py+61);
+   if(!ready){ctx.fillStyle='#fff';ctx.fillRect(px+17,py+76,66,8);ctx.fillStyle='#69b95c';ctx.fillRect(px+17,py+76,66*Math.min(1,c.age/crops[c.kind].grow),8)}
+   else{ctx.font='16px serif';ctx.fillText('✨',px+78,py+28)}
+  }
+ }
+ ctx.fillStyle='#fff5dc';ctx.fillRect(8,7,584,25);ctx.fillStyle='#355d39';ctx.font='bold 15px system-ui';ctx.textAlign='left';ctx.fillText('KEBUNMU  •  Ketuk petak untuk beraksi',18,25);
+}
+function act(x,y){
+ let p=plots[y][x];
+ if(tool==='hoe'){
+  if(p.crop){say('Petak ini masih ditanami. Panen dulu sebelum mencangkul lagi.');return}
+  if(!p.tilled){p.tilled=true;addXP(2);say('Ctak! Tanah berhasil dicangkul. Sekarang kamu bisa menanam.')}
+  else say('Tanah ini sudah siap ditanami.')
+ }else if(tool==='plant'){
+  if(!p.tilled){say('Cangkul tanahnya dulu sebelum menanam bibit.');return}
+  if(p.crop){say('Petak ini sudah ada tanamannya.');return}
+  if(seeds[selected]<=0){say('Bibit '+crops[selected].name+' habis. Beli lagi di toko.');return}
+  seeds[selected]--;p.crop={kind:selected,age:0};p.wet=false;addXP(3);say('Bibit '+crops[selected].name+' berhasil ditanam! Jangan lupa disiram.')
+ }else if(tool==='water'){
+  if(!p.crop){say('Belum ada tanaman di petak ini.');return}
+  if(p.wet){say('Tanaman ini sudah disiram hari ini.');return}
+  p.wet=true;p.crop.age+=0.5;addXP(1);say('Byur! Tanaman disiram. Setengah langkah pertumbuhan bertambah.')
+ }else if(tool==='harvest'){
+  if(!p.crop){say('Tidak ada tanaman untuk dipanen.');return}
+  if(p.crop.age<crops[p.crop.kind].grow){say('Tanaman belum matang. Siram dan tunggu beberapa hari lagi.');return}
+  let k=p.crop.kind;inventory[k]++;p.crop=null;p.tilled=true;p.wet=false;addXP(8);say('Panen berhasil! Kamu mendapat 1 '+crops[k].name+'. Jual hasil panen untuk mendapat koin.')
+ }
+ draw();update();
+}
+canvas.addEventListener('pointerdown',e=>{let r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*600/100),y=Math.floor((e.clientY-r.top)/r.height*480/100)-0.4;y=Math.floor((e.clientY-r.top)/r.height*480/100)-0; if(x>=0&&x<cols&&y>=0&&y<rows)act(x,y)});
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));say('Alat dipilih: '+b.textContent+'. Sekarang ketuk petak kebun.')});
+$('sell').onclick=()=>{let total=0,count=0;for(let k in inventory){total+=inventory[k]*crops[k].price;count+=inventory[k];inventory[k]=0}if(!count){say('Tas panen masih kosong. Panen tanaman dulu.');return}coins+=total;update();say('Semua hasil panen terjual! Kamu mendapat '+total+' koin. 💰')};
+$('nextday').onclick=()=>{day++;let grew=0;for(let row of plots)for(let p of row){if(p.crop){if(p.wet){p.crop.age+=0.5;grew++}p.wet=false}}addXP(1);draw();update();say('Hari baru dimulai! '+grew+' tanaman yang disiram mendapat tambahan pertumbuhan. Siram tanaman setiap hari agar cepat besar.')};
+draw();update();
+})();
+</script>
+</body>
+</html>
