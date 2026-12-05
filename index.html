@@ -20,7 +20,7 @@
 <div class="panel"><h2>🐓 Peternakan</h2><div id="animals"></div><div class="small">Gunakan alat Pakan di depan hewan. Gunakan Panen untuk mengambil produk yang siap.</div></div>
 <div class="panel"><h2>🎒 Tas</h2><div id="bag"></div><h3>Progres level</h3><progress id="bar" value="0" max="30"></progress></div>
 <div class="panel"><h2>🏡 Dekorasi</h2><div id="decor"></div></div>
-<div class="panel"><h2>🏘️ Desa & Petualangan</h2><div class="small">Kunjungi desa, temui warga, dan memancing. Kebunmu tetap tersimpan seperti biasa.</div><div class="row"><button id="villageBtn">🏘️ Pergi ke desa</button><button id="farmBtn">🌻 Kembali ke kebun</button></div><div class="row"><button id="talkBtn">💬 Bicara dengan warga</button><button id="fishBtn">🎣 Memancing</button></div><div class="row"><button id="forestBtn">🌲 Jelajah hutan</button><button id="mineBtn">⛏️ Masuk tambang</button></div><div class="row"><button id="gatherBtn">🪓 Kumpulkan bahan</button></div><h3>📜 Misi harian</h3><div id="questText" class="small"></div><div class="row"><button id="claimQuestBtn">🎁 Ambil hadiah</button></div><div id="adventureMsg" class="small">Selesaikan misi untuk mendapat koin dan XP.</div></div></aside></main><footer>Kebun Ceria 3.0 • Satu file HTML • Tidak perlu internet, API, atau server.</footer>
+<div class="panel"><h2>🏘️ Desa & Petualangan</h2><div class="small">Kunjungi desa, temui warga, dan memancing. Kebunmu tetap tersimpan seperti biasa.</div><div class="row"><button id="villageBtn">🏘️ Pergi ke desa</button><button id="farmBtn">🌻 Kembali ke kebun</button></div><div class="row"><button id="talkBtn">💬 Bicara dengan warga</button><button id="fishBtn">🎣 Memancing</button></div><div class="row"><button id="forestBtn">🌲 Jelajah hutan</button><button id="mineBtn">⛏️ Masuk tambang</button></div><div class="row"><button id="gatherBtn">🪓 Kumpulkan bahan</button></div><h3>🛠️ Meja Kerajinan</h3><div class="small">Gunakan kayu dan batu dari hutan serta tambang untuk membuat barang.</div><div id="craftList"></div><h3>📜 Misi harian</h3><div id="questText" class="small"></div><div class="row"><button id="claimQuestBtn">🎁 Ambil hadiah</button></div><div id="adventureMsg" class="small">Selesaikan misi untuk mendapat koin dan XP.</div></div></aside></main><footer>Kebun Ceria 3.0 • Satu file HTML • Tidak perlu internet, API, atau server.</footer>
 <script>
 (function(){
 var cv=document.getElementById('game'),c=cv.getContext('2d'),S=80,COLS=8,ROWS=5;
@@ -70,6 +70,7 @@ var worldMode='farm';
 if(!st.adventure){st.adventure={talk:0,fish:0,harvest:0,claimed:false};}
 if(typeof st.adventure.wood!=='number')st.adventure.wood=0;
 if(typeof st.adventure.stone!=='number')st.adventure.stone=0;
+if(!st.adventure.crafted)st.adventure.crafted={plank:0,brick:0,lamp:0};
 if(typeof st.bag.fish!=='number')st.bag.fish=0;
 var oldDraw=draw,oldRefresh=refresh,oldAction=action,oldSleep=sleep,oldSell=sell;
 function questUpdate(){
@@ -114,15 +115,31 @@ draw=function(){
   c.fillStyle='#fff8e8';c.fillRect(8,8,624,30);c.fillStyle='#355d39';c.font='bold 14px system-ui';c.fillText('🏘️ DESA KEBUN CERIA  •  Jelajahi, ngobrol, dan memancing',320,28);
  }
 };
-refresh=function(){oldRefresh();$('bag').innerHTML+=' <br>🐟 Ikan: <b>'+st.bag.fish+'</b><br>🪵 Kayu: <b>'+st.adventure.wood+'</b><br>🪨 Batu: <b>'+st.adventure.stone+'</b>';questUpdate();};
+refresh=function(){oldRefresh();$('bag').innerHTML+=' <br>🐟 Ikan: <b>'+st.bag.fish+'</b><br>🪵 Kayu: <b>'+st.adventure.wood+'</b><br>🪨 Batu: <b>'+st.adventure.stone+'</b><br>🪚 Papan: <b>'+st.adventure.crafted.plank+'</b><br>🧱 Bata: <b>'+st.adventure.crafted.brick+'</b><br>🏮 Lampu: <b>'+st.adventure.crafted.lamp+'</b>';questUpdate();craftRefresh();};
 action=function(){var before=0;Object.keys(crops).forEach(function(k){before+=st.bag[k]||0});oldAction();var after=0;Object.keys(crops).forEach(function(k){after+=st.bag[k]||0});if(after>before){st.adventure.harvest+=after-before;questUpdate();save(false)}};
 sleep=function(){oldSleep();st.adventure={talk:0,fish:0,harvest:0,claimed:false};questUpdate();save(false)};
-sell=function(){var fish=st.bag.fish||0;if(fish){st.bag.fish=0;st.coins+=fish*5;oldSell();say('Ikan berhasil dijual dengan harga 5 koin per ekor. 🐟')}else oldSell()};
+sell=function(){var fish=st.bag.fish||0,crafted=st.adventure.crafted,total=fish*5+crafted.plank*8+crafted.brick*10+crafted.lamp*35;if(fish){st.bag.fish=0}crafted.plank=0;crafted.brick=0;crafted.lamp=0;if(total){st.coins+=total;refresh();save(false);say('Ikan dan barang kerajinan berhasil dijual. Kamu mendapat '+total+' koin! 🪙')}else oldSell()};
 $('villageBtn').onclick=function(){worldMode='village';draw();say('Selamat datang di desa! Temui Mira dan Pak Tani, atau coba memancing di sungai.')};
 $('farmBtn').onclick=function(){worldMode='farm';draw();say('Kamu kembali ke kebun. Semua tanaman dan hewan tetap seperti semula.')};
 $('talkBtn').onclick=function(){if(worldMode!=='village')return say('Pergi ke desa dulu untuk menemui warga.');st.adventure.talk=Math.max(1,st.adventure.talk);$('adventureMsg').textContent='Mira: Hai! Semangat berkebun, ya! Pak Tani: Coba pancing ikan di sungai. 💚';questUpdate();save(false)};
 $('fishBtn').onclick=function(){if(worldMode!=='village')return say('Pergi ke desa dulu. Sungai ada di sana.');if(Math.random()<.82){st.bag.fish=(st.bag.fish||0)+1;st.adventure.fish=Math.max(1,st.adventure.fish);$('adventureMsg').textContent='🎉 Kamu mendapat 1 ikan! Ikan bisa dijual bersama hasil kebun.';say('Berhasil memancing 1 ikan! 🐟')}else{$('adventureMsg').textContent='Ikan belum menggigit. Coba lagi!';say('Belum dapat ikan. Coba sekali lagi!')}refresh();save(false)};
 $('claimQuestBtn').onclick=function(){var q=st.adventure;if(!(q.harvest>=2&&q.fish>=1&&q.talk>=1)||q.claimed)return;q.claimed=true;st.coins+=50;addXP(15);$('adventureMsg').textContent='Hadiah misi diterima: 50 koin dan 15 XP. Hebat!';questUpdate();save(false);say('Misi harian selesai! Kamu mendapat 50 koin dan 15 XP. 🎁')};
+/* Sistem kerajinan: resep memakai bahan petualangan. */
+function craftRefresh(){
+ var el=$('craftList');if(!el)return;
+ var recipes=[
+  {id:'plank',name:'🪚 Papan kayu',cost:'2 kayu',wood:2,stone:0,price:8},
+  {id:'brick',name:'🧱 Batu bata',cost:'2 batu',wood:0,stone:2,price:10},
+  {id:'lamp',name:'🏮 Lampu taman',cost:'3 kayu + 2 batu',wood:3,stone:2,price:35}
+ ];
+ el.innerHTML=recipes.map(function(r){return '<div class="item"><span>'+r.name+'<br><small>'+r.cost+' • '+r.price+'🪙 saat dijual</small></span><button data-craft="'+r.id+'">Buat</button></div>'}).join('');
+ el.querySelectorAll('[data-craft]').forEach(function(b){b.onclick=function(){
+  var r=recipes.find(function(x){return x.id===b.dataset.craft});
+  if(st.adventure.wood<r.wood||st.adventure.stone<r.stone){say('Bahan belum cukup. Cari kayu di hutan atau batu di tambang.');return}
+  st.adventure.wood-=r.wood;st.adventure.stone-=r.stone;st.adventure.crafted[r.id]++;
+  addXP(r.id==='lamp'?8:3);refresh();save(false);say(r.name+' berhasil dibuat! Kamu bisa menjualnya untuk mendapat koin.');
+ }};
+}
 /* Area petualangan tambahan: hutan dan tambang. */
 var adventureDraw=draw;
 function drawExploreScene(kind){
