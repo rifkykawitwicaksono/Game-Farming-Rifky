@@ -1,157 +1,69 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kebun Ceria - Game Bertani</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kebun Ceria 2.0</title>
 <style>
-:root{--green:#386b43;--cream:#fff5dc;--brown:#795338;--gold:#f5c451}
-*{box-sizing:border-box}
-body{margin:0;background:#e8f2d9;color:#2e4932;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#477b4e;color:#fff;padding:12px 16px;text-align:center;border-bottom:5px solid #315b39}
-header h1{margin:0;font-size:clamp(22px,4vw,32px)} header p{margin:3px 0 0;font-size:13px}
-main{max-width:1000px;margin:0 auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}
-.panel{background:#fffaf0;border:3px solid #b7c99c;border-radius:16px;padding:12px;box-shadow:0 3px 0 #c5d5b1}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.stat{background:#f3e7c8;border-radius:12px;padding:7px 10px;font-weight:700;font-size:14px}
-#farmWrap{background:#91bf6c;border:5px solid #795338;border-radius:14px;padding:7px;overflow:hidden}
-canvas{display:block;width:100%;height:auto;touch-action:manipulation;image-rendering:pixelated;cursor:pointer;border-radius:7px}
-.toolbar,.seedbar{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-button{border:0;border-radius:10px;padding:10px 12px;background:#e8edda;color:#2e4932;font-weight:700;cursor:pointer;font-size:14px;box-shadow:0 3px 0 #b5c4a5}
-button:active{transform:translateY(2px);box-shadow:0 1px 0 #b5c4a5}
-button.active{background:#f5c451;outline:3px solid #d69c2b}
-button:disabled{opacity:.45;cursor:not-allowed}
-h2{font-size:18px;margin:2px 0 9px}
-h3{font-size:15px;margin:12px 0 6px}
-.side{display:flex;flex-direction:column;gap:12px}
-.croprow{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 0;border-bottom:1px dashed #d6d8bd;font-size:14px}
-.croprow button{padding:6px 9px}
-#message{min-height:44px;background:#f3e7c8;border-radius:10px;padding:9px;margin-top:10px;font-size:13px}
-.small{font-size:12px;color:#62765b;line-height:1.45}
-progress{width:100%;height:13px;accent-color:#5c9a54}
-#inventory{font-size:13px;line-height:1.8}
-footer{text-align:center;padding:8px 12px 20px;color:#62765b;font-size:12px}
-@media(max-width:760px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}}
-@media(max-width:430px){main{padding:8px}.side{grid-template-columns:1fr}.side .panel:first-child{grid-column:auto}.toolbar button{flex:1 1 28%}.seedbar button{flex:1 1 28%}}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;background:#eaf2dc;color:#304b34;font-family:system-ui, sans-serif}header{background:#477b4e;color:white;text-align:center;padding:12px;border-bottom:5px solid #315b39}h1{margin:0;font-size:clamp(22px,4vw,32px)}header p{margin:4px 0 0;font-size:13px}main{max-width:1100px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}.panel{background:#fff8e8;border:3px solid #b9cda2;border-radius:15px;padding:12px}.stats,.row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}.stat{background:#f1e5c7;padding:7px 10px;border-radius:10px;font-size:13px;font-weight:bold}#wrap{background:#8ebd69;border:5px solid #795338;border-radius:14px;padding:5px}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none;border-radius:7px}.row{margin-top:9px}button{border:0;border-radius:10px;padding:9px 11px;background:#e7edda;color:#304b34;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #b5c4a5;font-size:13px}button:active{transform:translateY(2px)}button.active{background:#f4c451;outline:2px solid #d69c2b}#msg{margin-top:9px;background:#f1e5c7;border-radius:10px;padding:9px;min-height:42px;font-size:13px}.side{display:flex;flex-direction:column;gap:10px}h2{font-size:17px;margin:1px 0 7px}.small{font-size:12px;line-height:1.45;color:#63745c}.item{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px 0;border-bottom:1px dashed #d4d7bd;font-size:13px}.item button{padding:6px 8px}#bag{font-size:13px;line-height:1.8}.move{display:grid;grid-template-columns:repeat(3,44px);gap:5px;justify-content:center;margin-top:8px}.move button{height:40px;padding:0;font-size:18px;touch-action:none}progress{width:100%;height:12px;accent-color:#5c9a54}footer{text-align:center;color:#63745c;font-size:12px;padding:5px 12px 20px}@media(max-width:780px){main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}}@media(max-width:440px){main{padding:7px}.side{grid-template-columns:1fr}.side .panel:first-child{grid-column:auto}.row button{flex:1 1 28%}}
+</style></head>
 <body>
-<header><h1>🌻 Kebun Ceria 🌱</h1><p>Tanam, rawat, panen, lalu kembangkan kebun impianmu!</p></header>
-<main>
-<section>
- <div class="stats">
-  <div class="stat">💰 <span id="coins">80</span> koin</div>
-  <div class="stat">📅 Hari <span id="day">1</span></div>
-  <div class="stat">⭐ Level <span id="level">1</span></div>
-  <div class="stat">✨ XP <span id="xp">0</span>/<span id="xpnext">30</span></div>
- </div>
- <div id="farmWrap"><canvas id="farm" width="600" height="480" aria-label="Lahan pertanian"></canvas></div>
- <div class="toolbar" id="tools">
-  <button data-tool="hoe" class="active">🪓 Cangkul</button>
-  <button data-tool="plant">🌱 Tanam</button>
-  <button data-tool="water">💧 Siram</button>
-  <button data-tool="harvest">🧺 Panen</button>
- </div>
- <div class="seedbar" id="seeds"></div>
- <div id="message">Selamat datang! Pilih cangkul, lalu ketuk petak rumput untuk mulai berkebun.</div>
- <div class="toolbar">
-  <button id="sell">🪙 Jual semua hasil panen</button>
-  <button id="nextday">🌙 Tidur &amp; hari berikutnya</button>
- </div>
- <p class="small">Cara main: pilih alat, lalu ketuk petak kebun. Tanaman tumbuh saat kamu menyiram dan berganti hari. Tanaman yang sudah matang bisa dipanen.</p>
-</section>
-<aside class="side">
- <div class="panel">
-  <h2>🏪 Toko Bibit</h2>
-  <div class="small">Beli bibit dengan koin. Pilih bibit di sini, lalu gunakan alat Tanam di petak yang sudah dicangkul.</div>
-  <div id="shop"></div>
- </div>
- <div class="panel">
-  <h2>🎒 Tas Panen</h2>
-  <div id="inventory">Belum ada hasil panen.</div>
- </div>
- <div class="panel">
-  <h2>📖 Panduan Kebun</h2>
-  <div class="small">• Cangkul: ubah rumput jadi tanah siap tanam.<br>• Tanam: gunakan bibit yang kamu punya.<br>• Siram: bantu tanaman tumbuh.<br>• Panen: ambil tanaman yang sudah matang.<br>• Jual: tukar hasil panen menjadi koin.<br>• Naik level dengan mendapatkan XP.</div>
-  <h3>Progres level</h3><progress id="xpbar" value="0" max="30"></progress>
- </div>
-</aside>
-</main>
-<footer>Game mini ini berjalan langsung di browser dan tidak membutuhkan internet atau akun.</footer>
+<header><h1>🌻 Kebun Ceria 2.0</h1><p>Jelajahi kebun, rawat tanaman, pelihara hewan, dan bangun kebun impianmu!</p></header>
+<main><section>
+<div class="stats"><div class="stat">💰 <span id="coins">100</span></div><div class="stat">📅 Hari <span id="day">1</span></div><div class="stat">⭐ Lv <span id="level">1</span></div><div class="stat">✨ XP <span id="xp">0</span>/<span id="need">30</span></div><div class="stat">🌤️ <span id="weather">Cerah</span></div></div>
+<div id="wrap"><canvas id="game" width="640" height="480" aria-label="Kebun permainan"></canvas></div>
+<div class="row" id="tools"><button data-tool="hoe" class="active">🪓 Cangkul</button><button data-tool="plant">🌱 Tanam</button><button data-tool="water">💧 Siram</button><button data-tool="harvest">🧺 Panen</button><button data-tool="feed">🌾 Pakan</button></div>
+<div class="row" id="seeds"></div><div id="msg">Gunakan tombol panah atau WASD untuk berjalan. Dekati petak, lalu tekan Spasi untuk beraksi.</div>
+<div class="row"><button id="sell">🪙 Jual hasil panen & produk ternak</button><button id="sleep">🌙 Tidur / hari berikutnya</button><button id="save">💾 Simpan</button><button id="reset">♻️ Mulai ulang</button></div>
+<div class="panel" style="margin-top:10px"><b>🎮 Kontrol berjalan</b><div class="move"><span></span><button data-dir="up">⬆️</button><span></span><button data-dir="left">⬅️</button><button data-dir="down">⬇️</button><button data-dir="right">➡️</button></div><p class="small">Komputer: tombol panah / WASD. HP: tekan dan tahan tombol arah. Dekati petak, arahkan karakter ke sana, lalu tekan Spasi / Enter. Hujan menyiram tanaman otomatis.</p></div>
+</section><aside class="side">
+<div class="panel"><h2>🏪 Toko</h2><div class="small">Beli bibit, hewan, dan pakan dengan koin.</div><div id="shop"></div></div>
+<div class="panel"><h2>🐓 Peternakan</h2><div id="animals"></div><div class="small">Gunakan alat Pakan di depan hewan. Gunakan Panen untuk mengambil produk yang siap.</div></div>
+<div class="panel"><h2>🎒 Tas</h2><div id="bag"></div><h3>Progres level</h3><progress id="bar" value="0" max="30"></progress></div>
+<div class="panel"><h2>🏡 Dekorasi</h2><div id="decor"></div></div>
+</aside></main><footer>Kebun Ceria 2.0 • Satu file HTML • Tidak perlu internet, API, atau server.</footer>
 <script>
-(()=>{
-const canvas=document.getElementById('farm'),ctx=canvas.getContext('2d');
-const cols=6,rows=4,tile=100,offsetX=0,offsetY=40;
-const crops={
- wortel:{name:'Wortel',emoji:'🥕',seed:5,price:13,grow:2},
- tomat:{name:'Tomat',emoji:'🍅',seed:8,price:20,grow:3},
- jagung:{name:'Jagung',emoji:'🌽',seed:12,price:30,grow:4},
- stroberi:{name:'Stroberi',emoji:'🍓',seed:15,price:40,grow:4}
-};
-let coins=80,day=1,level=1,xp=0,tool='hoe',selected='wortel';
-let inventory={wortel:0,tomat:0,jagung:0,stroberi:0};
-let seeds={wortel:3,tomat:0,jagung:0,stroberi:0};
-let plots=Array.from({length:rows},()=>Array.from({length:cols},()=>({tilled:false,crop:null,wet:false})));
-const $=id=>document.getElementById(id);
-function say(t){$('message').textContent=t}
-function addXP(n){xp+=n;while(xp>=level*30){xp-=level*30;level++;say('Hebat! Kamu naik ke level '+level+'! 🌟')}update()}
-function update(){
- $('coins').textContent=coins;$('day').textContent=day;$('level').textContent=level;$('xp').textContent=xp;$('xpnext').textContent=level*30;
- $('xpbar').max=level*30;$('xpbar').value=xp;
- $('inventory').innerHTML=Object.keys(crops).map(k=>`${crops[k].emoji} ${crops[k].name}: <b>${inventory[k]}</b>`).join('<br>');
- $('seeds').innerHTML=Object.keys(crops).map(k=>`<button data-seed="${k}" class="${selected===k?'active':''}">${crops[k].emoji} ${crops[k].name} (${seeds[k]})</button>`).join('');
- $('shop').innerHTML=Object.keys(crops).map(k=>`<div class="croprow"><span>${crops[k].emoji} ${crops[k].name}<br><small>${crops[k].grow} hari • jual ${crops[k].price} koin</small></span><button data-buy="${k}">Beli ${crops[k].seed}🪙</button></div>`).join('');
- document.querySelectorAll('[data-seed]').forEach(b=>b.onclick=()=>{selected=b.dataset.seed;update();say('Bibit '+crops[selected].name+' dipilih. Gunakan alat Tanam.')});
- document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy));
+(function(){
+var cv=document.getElementById('game'),c=cv.getContext('2d'),S=80,COLS=8,ROWS=5;
+var crops={carrot:{name:'Wortel',e:'🥕',seed:5,sell:13,grow:2},tomato:{name:'Tomat',e:'🍅',seed:8,sell:20,grow:3},corn:{name:'Jagung',e:'🌽',seed:12,sell:30,grow:4},berry:{name:'Stroberi',e:'🍓',seed:15,sell:40,grow:4}};
+var animals={chicken:{name:'Ayam',e:'🐔',cost:35,product:'Telur',key:'egg',price:12,days:1},cow:{name:'Sapi',e:'🐄',cost:90,product:'Susu',key:'milk',price:28,days:2},goat:{name:'Kambing',e:'🐐',cost:70,product:'Keju',key:'cheese',price:22,days:2}};
+var decor={flower:{name:'Bunga',e:'🌷',cost:15},tree:{name:'Pohon',e:'🌳',cost:25},fence:{name:'Pagar',e:'🪵',cost:10}};
+function fresh(){return {coins:100,day:1,level:1,xp:0,tool:'hoe',selected:'carrot',seeds:{carrot:4,tomato:0,corn:0,berry:0},bag:{carrot:0,tomato:0,corn:0,berry:0,egg:0,milk:0,cheese:0},feed:3,weather:'Cerah',plots:Array.from({length:ROWS},function(){return Array.from({length:COLS},function(){return {tilled:false,wet:false,crop:null}})}),animals:[],decor:[],player:{x:3,y:3,dx:0,dy:-1}}}
+var st;try{st=JSON.parse(localStorage.getItem('kebunCeria2'))||fresh()}catch(e){st=fresh()}
+var tool=st.tool||'hoe';function $(id){return document.getElementById(id)}function say(t){$('msg').textContent=t}
+function save(show){try{localStorage.setItem('kebunCeria2',JSON.stringify(st));if(show)say('Permainan berhasil disimpan di browser ini. 💾')}catch(e){say('Penyimpanan browser tidak tersedia. Gunakan mode browser biasa.')}}
+function addXP(n){st.xp+=n;while(st.xp>=st.level*30){st.xp-=st.level*30;st.level++;say('Naik level! Sekarang level '+st.level+'! ⭐')}refresh()}
+function refresh(){
+$('coins').textContent=st.coins;$('day').textContent=st.day;$('level').textContent=st.level;$('xp').textContent=st.xp;$('need').textContent=st.level*30;$('weather').textContent=st.weather;$('bar').max=st.level*30;$('bar').value=st.xp;
+$('seeds').innerHTML=Object.keys(crops).map(function(k){return '<button data-seed="'+k+'" class="'+(st.selected===k?'active':'')+'">'+crops[k].e+' '+crops[k].name+' ('+(st.seeds[k]||0)+')</button>'}).join('');
+$('shop').innerHTML=Object.keys(crops).map(function(k){return '<div class="item"><span>'+crops[k].e+' '+crops[k].name+' • '+crops[k].seed+'🪙</span><button data-buy="'+k+'">Beli</button></div>'}).join('')+'<h3>Hewan</h3>'+Object.keys(animals).map(function(k){return '<div class="item"><span>'+animals[k].e+' '+animals[k].name+' • '+animals[k].cost+'🪙</span><button data-animal="'+k+'">Beli</button></div>'}).join('')+'<div class="item"><span>🌾 Pakan • 8🪙 ('+st.feed+')</span><button id="buyfeed">Beli</button></div>';
+$('animals').innerHTML=st.animals.length?st.animals.map(function(a){return animals[a.kind].e+' '+animals[a.kind].name+' '+(a.fed?'💚 diberi pakan':'💤 lapar')+(a.ready?' ✨ produk siap':'')}).join('<br>'):'Belum ada hewan. Beli di toko!';
+$('bag').innerHTML=Object.keys(crops).map(function(k){return crops[k].e+' '+crops[k].name+': <b>'+(st.bag[k]||0)+'</b>'}).join('<br>')+'<br>🥚 Telur: <b>'+(st.bag.egg||0)+'</b><br>🥛 Susu: <b>'+(st.bag.milk||0)+'</b><br>🧀 Keju: <b>'+(st.bag.cheese||0)+'</b><br>🌾 Pakan: <b>'+st.feed+'</b>';
+$('decor').innerHTML=Object.keys(decor).map(function(k){return '<div class="item"><span>'+decor[k].e+' '+decor[k].name+' • '+decor[k].cost+'🪙</span><button data-decor="'+k+'">Pasang</button></div>'}).join('');
+document.querySelectorAll('[data-seed]').forEach(function(b){b.onclick=function(){st.selected=b.dataset.seed;refresh();say('Bibit '+crops[st.selected].name+' dipilih. Dekati tanah dan tekan Spasi.')}});
+document.querySelectorAll('[data-buy]').forEach(function(b){b.onclick=function(){var k=b.dataset.buy;if(st.coins<crops[k].seed)return say('Koin belum cukup.');st.coins-=crops[k].seed;st.seeds[k]=(st.seeds[k]||0)+1;refresh();save();say('Membeli bibit '+crops[k].name+'.')}});
+document.querySelectorAll('[data-animal]').forEach(function(b){b.onclick=function(){var k=b.dataset.animal;if(st.coins<animals[k].cost)return say('Koin belum cukup.');if(st.animals.length>=6)return say('Maksimal 6 hewan.');st.coins-=animals[k].cost;st.animals.push({kind:k,fed:false,ready:false,age:0});refresh();draw();save();say(animals[k].name+' baru datang!')}});
+document.querySelectorAll('[data-decor]').forEach(function(b){b.onclick=function(){var k=b.dataset.decor;if(st.coins<decor[k].cost)return say('Koin belum cukup.');if(st.decor.length>=8)return say('Tempat dekorasi penuh.');st.coins-=decor[k].cost;st.decor.push({kind:k,x:Math.floor(Math.random()*7),y:Math.floor(Math.random()*2)});refresh();draw();save();say(decor[k].name+' dipasang!')}});
+$('buyfeed').onclick=function(){if(st.coins<8)return say('Koin belum cukup.');st.coins-=8;st.feed++;refresh();save();say('Membeli 1 pakan.')};
 }
-function buy(k){let c=crops[k];if(coins<c.seed){say('Koin belum cukup untuk membeli bibit '+c.name+'.');return}coins-=c.seed;seeds[k]++;selected=k;update();say('Berhasil membeli 1 bibit '+c.name+'!')}
 function draw(){
- ctx.clearRect(0,0,600,480);
- // halaman rumput
- ctx.fillStyle='#9bc979';ctx.fillRect(0,0,600,480);
- for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-  let p=plots[y][x],px=x*100,py=y*100+40;
-  ctx.fillStyle=((x+y)%2?'#91bd70':'#9bc979');ctx.fillRect(px,py,100,100);
-  ctx.strokeStyle='#78a65d';ctx.lineWidth=2;ctx.strokeRect(px+1,py+1,98,98);
-  if(p.tilled){ctx.fillStyle='#986b45';ctx.fillRect(px+7,py+7,86,86);ctx.strokeStyle='#70482f';ctx.lineWidth=3;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(px+15,py+20+i*19);ctx.lineTo(px+85,py+20+i*19);ctx.stroke()}}
-  if(p.wet){ctx.fillStyle='rgba(77,164,205,.30)';ctx.fillRect(px+7,py+7,86,86)}
-  if(p.crop){
-   let c=p.crop,ready=c.age>=crops[c.kind].grow;
-   ctx.font='43px serif';ctx.textAlign='center';ctx.fillText(ready?crops[c.kind].emoji:'🌱',px+50,py+61);
-   if(!ready){ctx.fillStyle='#fff';ctx.fillRect(px+17,py+76,66,8);ctx.fillStyle='#69b95c';ctx.fillRect(px+17,py+76,66*Math.min(1,c.age/crops[c.kind].grow),8)}
-   else{ctx.font='16px serif';ctx.fillText('✨',px+78,py+28)}
-  }
- }
- ctx.fillStyle='#fff5dc';ctx.fillRect(8,7,584,25);ctx.fillStyle='#355d39';ctx.font='bold 15px system-ui';ctx.textAlign='left';ctx.fillText('KEBUNMU  •  Ketuk petak untuk beraksi',18,25);
+c.clearRect(0,0,640,480);c.fillStyle='#94c878';c.fillRect(0,0,640,480);c.fillStyle='#c9a878';c.fillRect(0,0,640,54);c.fillStyle='#a77a4d';c.fillRect(15,8,130,38);c.fillStyle='#f5dfaa';c.fillRect(24,16,112,25);c.font='bold 14px system-ui';c.fillStyle='#64472d';c.fillText('🏡 RUMAH',38,34);
+for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++){var p=st.plots[y][x],px=x*S,py=y*S+64;c.fillStyle=(x+y)%2?'#8fbd6d':'#98c878';c.fillRect(px,py,S,S);c.strokeStyle='#7eae61';c.strokeRect(px,py,S,S);if(p.tilled){c.fillStyle='#966b45';c.fillRect(px+7,py+7,66,66);c.strokeStyle='#70482f';for(var i=0;i<4;i++){c.beginPath();c.moveTo(px+12,py+18+i*15);c.lineTo(px+68,py+18+i*15);c.stroke()}}if(p.wet){c.fillStyle='rgba(70,157,207,.32)';c.fillRect(px+7,py+7,66,66)}if(p.crop){var ready=p.crop.age>=crops[p.crop.kind].grow;c.font='38px serif';c.textAlign='center';c.fillText(ready?crops[p.crop.kind].e:'🌱',px+40,py+52);if(ready){c.font='15px serif';c.fillText('✨',px+64,py+19)}else{c.fillStyle='#fff';c.fillRect(px+9,py+61,62,6);c.fillStyle='#62ad58';c.fillRect(px+9,py+61,62*Math.min(1,p.crop.age/crops[p.crop.kind].grow),6)}}}
+st.decor.forEach(function(d){c.font='28px serif';c.textAlign='center';c.fillText(decor[d.kind].e,d.x*S+40,d.y*S+104)});
+st.animals.forEach(function(a,i){var ax=510+(i%2)*54,ay=22+Math.floor(i/2)*36;c.font='27px serif';c.textAlign='center';c.fillText(animals[a.kind].e,ax,ay);if(a.ready)c.fillText('✨',ax+14,ay-13)});
+var px=st.player.x*S+40,py=st.player.y*S+104;c.font='35px serif';c.textAlign='center';c.fillText('🧑‍🌾',px,py+7);c.font='14px serif';c.fillText(st.player.dx===1?'➡️':st.player.dx===-1?'⬅️':st.player.dy===1?'⬇️':'⬆️',px,py-24);
+c.fillStyle='#fff8e8';c.fillRect(8,445,624,25);c.fillStyle='#355d39';c.font='bold 13px system-ui';c.textAlign='left';c.fillText('JALAN: panah / WASD  •  AKSI: Spasi / Enter',17,462);
 }
-function act(x,y){
- let p=plots[y][x];
- if(tool==='hoe'){
-  if(p.crop){say('Petak ini masih ditanami. Panen dulu sebelum mencangkul lagi.');return}
-  if(!p.tilled){p.tilled=true;addXP(2);say('Ctak! Tanah berhasil dicangkul. Sekarang kamu bisa menanam.')}
-  else say('Tanah ini sudah siap ditanami.')
- }else if(tool==='plant'){
-  if(!p.tilled){say('Cangkul tanahnya dulu sebelum menanam bibit.');return}
-  if(p.crop){say('Petak ini sudah ada tanamannya.');return}
-  if(seeds[selected]<=0){say('Bibit '+crops[selected].name+' habis. Beli lagi di toko.');return}
-  seeds[selected]--;p.crop={kind:selected,age:0};p.wet=false;addXP(3);say('Bibit '+crops[selected].name+' berhasil ditanam! Jangan lupa disiram.')
- }else if(tool==='water'){
-  if(!p.crop){say('Belum ada tanaman di petak ini.');return}
-  if(p.wet){say('Tanaman ini sudah disiram hari ini.');return}
-  p.wet=true;p.crop.age+=0.5;addXP(1);say('Byur! Tanaman disiram. Setengah langkah pertumbuhan bertambah.')
- }else if(tool==='harvest'){
-  if(!p.crop){say('Tidak ada tanaman untuk dipanen.');return}
-  if(p.crop.age<crops[p.crop.kind].grow){say('Tanaman belum matang. Siram dan tunggu beberapa hari lagi.');return}
-  let k=p.crop.kind;inventory[k]++;p.crop=null;p.tilled=true;p.wet=false;addXP(8);say('Panen berhasil! Kamu mendapat 1 '+crops[k].name+'. Jual hasil panen untuk mendapat koin.')
- }
- draw();update();
-}
-canvas.addEventListener('pointerdown',e=>{let r=canvas.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*600/100),y=Math.floor((e.clientY-r.top)/r.height*480/100)-0.4;y=Math.floor((e.clientY-r.top)/r.height*480/100)-0; if(x>=0&&x<cols&&y>=0&&y<rows)act(x,y)});
-document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x.dataset.tool===tool));say('Alat dipilih: '+b.textContent+'. Sekarang ketuk petak kebun.')});
-$('sell').onclick=()=>{let total=0,count=0;for(let k in inventory){total+=inventory[k]*crops[k].price;count+=inventory[k];inventory[k]=0}if(!count){say('Tas panen masih kosong. Panen tanaman dulu.');return}coins+=total;update();say('Semua hasil panen terjual! Kamu mendapat '+total+' koin. 💰')};
-$('nextday').onclick=()=>{day++;let grew=0;for(let row of plots)for(let p of row){if(p.crop){if(p.wet){p.crop.age+=0.5;grew++}p.wet=false}}addXP(1);draw();update();say('Hari baru dimulai! '+grew+' tanaman yang disiram mendapat tambahan pertumbuhan. Siram tanaman setiap hari agar cepat besar.')};
-draw();update();
+function front(){return {x:Math.max(0,Math.min(COLS-1,st.player.x+st.player.dx)),y:Math.max(0,Math.min(ROWS-1,st.player.y+st.player.dy))}}
+function collectAnimal(){var a=st.animals.find(function(v){return v.ready});if(!a)return say('Belum ada produk ternak yang siap.');a.ready=false;st.bag[animals[a.kind].key]=(st.bag[animals[a.kind].key]||0)+1;addXP(5);say('Mengumpulkan '+animals[a.kind].product+'!')}
+function action(){var pos=front(),p=st.plots[pos.y][pos.x];if(tool==='hoe'){if(p.crop)return say('Petak masih ditanami.');p.tilled=true;addXP(2);say('Tanah dicangkul. Pilih Tanam!')}else if(tool==='plant'){if(!p.tilled)return say('Cangkul tanah lebih dulu.');if(p.crop)return say('Petak sudah ditanami.');if(!st.seeds[st.selected])return say('Bibit habis. Beli di toko.');st.seeds[st.selected]--;p.crop={kind:st.selected,age:0};p.wet=false;addXP(3);say('Berhasil menanam '+crops[st.selected].name+'!')}else if(tool==='water'){if(!p.crop)return say('Tidak ada tanaman di petak depan.');if(p.wet)return say('Tanaman sudah disiram hari ini.');p.wet=true;p.crop.age+=.5;addXP(1);say('Byur! Tanaman sudah disiram.')}else if(tool==='harvest'){if(!p.crop)return collectAnimal();if(p.crop.age<crops[p.crop.kind].grow)return say('Belum matang. Siram dan tunggu hari berikutnya.');var k=p.crop.kind;st.bag[k]=(st.bag[k]||0)+1;p.crop=null;p.tilled=true;p.wet=false;addXP(8);say('Panen '+crops[k].name+' berhasil!')}else if(tool==='feed'){var a=st.animals.find(function(v){return !v.fed&&!v.ready});if(!a)return say('Tidak ada hewan yang perlu diberi pakan.');if(st.feed<1)return say('Pakan habis. Beli di toko.');st.feed--;a.fed=true;a.age=0;refresh();say(animals[a.kind].name+' sudah diberi pakan.')}draw();refresh();save()}
+function sell(){var total=0,count=0;Object.keys(crops).forEach(function(k){var n=st.bag[k]||0;total+=n*crops[k].sell;count+=n;st.bag[k]=0});['egg','milk','cheese'].forEach(function(k){var n=st.bag[k]||0;var price={egg:12,milk:28,cheese:22}[k];total+=n*price;count+=n;st.bag[k]=0});if(!count)return say('Tas masih kosong. Panen atau kumpulkan produk hewan.');st.coins+=total;refresh();save();say('Terjual '+count+' barang. Kamu mendapat '+total+' koin! 💰')}
+function sleep(){st.day++;var rain=Math.random()<.28;st.weather=rain?'Hujan':Math.random()<.5?'Cerah':'Mendung';var grew=0;st.plots.forEach(function(row){row.forEach(function(p){if(p.crop&&(p.wet||rain)){p.crop.age+=.5;grew++}p.wet=rain})});st.animals.forEach(function(a){if(a.fed){a.age++;if(a.age>=animals[a.kind].days){a.ready=true;a.fed=false;a.age=0}}});addXP(1);refresh();draw();save();say('Hari '+st.day+' dimulai. Cuaca: '+st.weather+'. '+(rain?'Hujan menyiram tanaman otomatis.':grew+' tanaman tumbuh.'))}
+function move(dx,dy){st.player.dx=dx;st.player.dy=dy;st.player.x=Math.max(0,Math.min(COLS-1,st.player.x+dx));st.player.y=Math.max(0,Math.min(ROWS-1,st.player.y+dy));draw();save()}
+function key(e){var k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' ','enter'].includes(k))e.preventDefault();if(k==='arrowup'||k==='w')move(0,-1);else if(k==='arrowdown'||k==='s')move(0,1);else if(k==='arrowleft'||k==='a')move(-1,0);else if(k==='arrowright'||k==='d')move(1,0);else if(k===' '||k==='enter')action()}
+window.addEventListener('keydown',key);
+document.querySelectorAll('[data-dir]').forEach(function(b){var vec={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},v=vec[b.dataset.dir],timer;function start(e){e.preventDefault();move(v[0],v[1]);timer=setInterval(function(){move(v[0],v[1])},180)}function stop(){clearInterval(timer)}b.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,stop)})});
+document.querySelectorAll('[data-tool]').forEach(function(b){b.onclick=function(){tool=b.dataset.tool;st.tool=tool;document.querySelectorAll('[data-tool]').forEach(function(x){x.classList.toggle('active',x===b)});say('Alat '+b.textContent+' dipilih. Dekati petak lalu tekan Spasi / Enter.');save()}});
+$('sell').onclick=sell;$('sleep').onclick=sleep;$('save').onclick=function(){save(true)};$('reset').onclick=function(){if(confirm('Mulai ulang kebun? Simpanan lama akan diganti.')){st=fresh();tool='hoe';refresh();draw();save();say('Kebun baru dimulai!')}};
+refresh();document.querySelectorAll('[data-tool]').forEach(function(b){b.classList.toggle('active',b.dataset.tool===tool)});draw();setInterval(function(){save(false)},12000);
 })();
-</script>
-</body>
-</html>
+</script></body></html>
