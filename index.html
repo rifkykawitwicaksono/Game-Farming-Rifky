@@ -89,6 +89,8 @@ if(!st.adventure){st.adventure={talk:0,fish:0,harvest:0,claimed:false};}
 if(typeof st.adventure.wood!=='number')st.adventure.wood=0;
 if(typeof st.adventure.stone!=='number')st.adventure.stone=0;
 if(!st.adventure.crafted)st.adventure.crafted={plank:0,brick:0,lamp:0};
+if(!st.adventure.friendship)st.adventure.friendship={mira:0,pakTani:0,beni:0};
+['mira','pakTani','beni'].forEach(function(k){if(typeof st.adventure.friendship[k]!=='number')st.adventure.friendship[k]=0});
 if(typeof st.bag.fish!=='number')st.bag.fish=0;
 var oldDraw=draw,oldRefresh=refresh,oldAction=action,oldSleep=sleep,oldSell=sell;
 function questUpdate(){
@@ -139,7 +141,21 @@ sleep=function(){oldSleep();st.adventure={talk:0,fish:0,harvest:0,claimed:false}
 sell=function(){var fish=st.bag.fish||0,crafted=st.adventure.crafted,extra=fish*5+crafted.plank*8+crafted.brick*10+crafted.lamp*35;if(fish)st.bag.fish=0;crafted.plank=0;crafted.brick=0;crafted.lamp=0;oldSell();if(extra){st.coins+=extra;refresh();save(false);say('Ikan dan barang kerajinan juga berhasil dijual. Bonus '+extra+' koin! 🪙')}};
 $('villageBtn').onclick=function(){worldMode='village';draw();say('Selamat datang di desa! Temui Mira dan Pak Tani, atau coba memancing di sungai.')};
 $('farmBtn').onclick=function(){worldMode='farm';draw();say('Kamu kembali ke kebun. Semua tanaman dan hewan tetap seperti semula.')};
-$('talkBtn').onclick=function(){if(worldMode!=='village')return say('Pergi ke desa dulu untuk menemui warga.');st.adventure.talk=Math.max(1,st.adventure.talk);$('adventureMsg').textContent='Mira: Hai! Semangat berkebun, ya! Pak Tani: Coba pancing ikan di sungai. 💚';questUpdate();save(false)};
+$('talkBtn').onclick=function(){
+ if(worldMode!=='village')return say('Pergi ke desa dulu untuk menemui warga.');
+ st.adventure.talk=Math.max(1,st.adventure.talk);
+ var f=st.adventure.friendship,lines=[
+  ['Mira: Selamat pagi! Kebunmu terlihat menyenangkan.','Pak Tani: Jangan lupa menyiram tanaman setiap hari.','Beni: Nanti ajari aku memancing, ya!'],
+  ['Mira: Aku suka bunga yang tumbuh di kebunmu.','Pak Tani: Kalau punya kayu, kamu bisa membuat pagar.','Beni: Aku menemukan tempat memancing yang bagus!'],
+  ['Mira: Terima kasih sudah sering mampir. Kamu teman yang baik!','Pak Tani: Kamu makin mahir bertani. Teruskan!','Beni: Besok kita main di tepi sungai, yuk!']
+ ];
+ var who=['mira','pakTani','beni'],idx=Math.floor(Math.random()*3),key=who[idx];
+ f[key]=Math.min(10,f[key]+1);
+ var tier=f[key]>=7?2:f[key]>=3?1:0;
+ var hearts='♥'.repeat(Math.min(5,Math.ceil(f[key]/2)))+'♡'.repeat(5-Math.min(5,Math.ceil(f[key]/2)));
+ $('adventureMsg').textContent=lines[tier][idx]+'  • Persahabatan: '+hearts+' ('+f[key]+'/10)';
+ questUpdate();save(false);
+};
 $('fishBtn').onclick=function(){if(worldMode!=='village')return say('Pergi ke desa dulu. Sungai ada di sana.');if(Math.random()<.82){st.bag.fish=(st.bag.fish||0)+1;st.adventure.fish=Math.max(1,st.adventure.fish);$('adventureMsg').textContent='🎉 Kamu mendapat 1 ikan! Ikan bisa dijual bersama hasil kebun.';say('Berhasil memancing 1 ikan! 🐟')}else{$('adventureMsg').textContent='Ikan belum menggigit. Coba lagi!';say('Belum dapat ikan. Coba sekali lagi!')}refresh();save(false)};
 $('claimQuestBtn').onclick=function(){var q=st.adventure;if(!(q.harvest>=2&&q.fish>=1&&q.talk>=1)||q.claimed)return;q.claimed=true;st.coins+=50;addXP(15);$('adventureMsg').textContent='Hadiah misi diterima: 50 koin dan 15 XP. Hebat!';questUpdate();save(false);say('Misi harian selesai! Kamu mendapat 50 koin dan 15 XP. 🎁')};
 /* Sistem kerajinan: resep memakai bahan petualangan. */
