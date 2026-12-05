@@ -57,12 +57,28 @@ c.fillStyle='#fff8e8';c.fillRect(8,445,624,25);c.fillStyle='#355d39';c.font='bol
 }
 function front(){return {x:Math.max(0,Math.min(COLS-1,st.player.x+st.player.dx)),y:Math.max(0,Math.min(ROWS-1,st.player.y+st.player.dy))}}
 function collectAnimal(){var a=st.animals.find(function(v){return v.ready});if(!a)return say('Belum ada produk ternak yang siap.');a.ready=false;st.bag[animals[a.kind].key]=(st.bag[animals[a.kind].key]||0)+1;addXP(5);say('Mengumpulkan '+animals[a.kind].product+'!')}
-function action(){var pos=front(),p=st.plots[pos.y][pos.x];if(tool==='hoe'){if(p.crop)return say('Petak masih ditanami.');p.tilled=true;addXP(2);say('Tanah dicangkul. Pilih Tanam!')}else if(tool==='plant'){if(!p.tilled)return say('Cangkul tanah lebih dulu.');if(p.crop)return say('Petak sudah ditanami.');if(!st.seeds[st.selected])return say('Bibit habis. Beli di toko.');st.seeds[st.selected]--;p.crop={kind:st.selected,age:0};p.wet=false;addXP(3);say('Berhasil menanam '+crops[st.selected].name+'!')}else if(tool==='water'){if(!p.crop)return say('Tidak ada tanaman di petak depan.');if(p.wet)return say('Tanaman sudah disiram hari ini.');p.wet=true;p.crop.age+=.5;addXP(1);say('Byur! Tanaman sudah disiram.')}else if(tool==='harvest'){if(!p.crop)return collectAnimal();if(p.crop.age<crops[p.crop.kind].grow)return say('Belum matang. Siram dan tunggu hari berikutnya.');var k=p.crop.kind;st.bag[k]=(st.bag[k]||0)+1;p.crop=null;p.tilled=true;p.wet=false;addXP(8);say('Panen '+crops[k].name+' berhasil!')}else if(tool==='feed'){var a=st.animals.find(function(v){return !v.fed&&!v.ready});if(!a)return say('Tidak ada hewan yang perlu diberi pakan.');if(st.feed<1)return say('Pakan habis. Beli di toko.');st.feed--;a.fed=true;a.age=0;refresh();say(animals[a.kind].name+' sudah diberi pakan.')}draw();refresh();save()}
+var directPlotTarget=null;
+function action(){var pos=directPlotTarget||front();directPlotTarget=null;var p=st.plots[pos.y][pos.x];if(tool==='hoe'){if(p.crop)return say('Petak masih ditanami.');p.tilled=true;addXP(2);say('Tanah dicangkul. Pilih Tanam!')}else if(tool==='plant'){if(!p.tilled)return say('Cangkul tanah lebih dulu.');if(p.crop)return say('Petak sudah ditanami.');if(!st.seeds[st.selected])return say('Bibit habis. Beli di toko.');st.seeds[st.selected]--;p.crop={kind:st.selected,age:0};p.wet=false;addXP(3);say('Berhasil menanam '+crops[st.selected].name+'!')}else if(tool==='water'){if(!p.crop)return say('Tidak ada tanaman di petak depan.');if(p.wet)return say('Tanaman sudah disiram hari ini.');p.wet=true;p.crop.age+=.5;addXP(1);say('Byur! Tanaman sudah disiram.')}else if(tool==='harvest'){if(!p.crop)return collectAnimal();if(p.crop.age<crops[p.crop.kind].grow)return say('Belum matang. Siram dan tunggu hari berikutnya.');var k=p.crop.kind;st.bag[k]=(st.bag[k]||0)+1;p.crop=null;p.tilled=true;p.wet=false;addXP(8);say('Panen '+crops[k].name+' berhasil!')}else if(tool==='feed'){var a=st.animals.find(function(v){return !v.fed&&!v.ready});if(!a)return say('Tidak ada hewan yang perlu diberi pakan.');if(st.feed<1)return say('Pakan habis. Beli di toko.');st.feed--;a.fed=true;a.age=0;refresh();say(animals[a.kind].name+' sudah diberi pakan.')}draw();refresh();save()}
 function sell(){var total=0,count=0;Object.keys(crops).forEach(function(k){var n=st.bag[k]||0;total+=n*crops[k].sell;count+=n;st.bag[k]=0});['egg','milk','cheese'].forEach(function(k){var n=st.bag[k]||0;var price={egg:12,milk:28,cheese:22}[k];total+=n*price;count+=n;st.bag[k]=0});if(!count)return say('Tas masih kosong. Panen atau kumpulkan produk hewan.');st.coins+=total;refresh();save();say('Terjual '+count+' barang. Kamu mendapat '+total+' koin! 💰')}
 function sleep(){st.day++;var rain=Math.random()<.28;st.weather=rain?'Hujan':Math.random()<.5?'Cerah':'Mendung';var grew=0;st.plots.forEach(function(row){row.forEach(function(p){if(p.crop&&(p.wet||rain)){p.crop.age+=.5;grew++}p.wet=rain})});st.animals.forEach(function(a){if(a.fed){a.age++;if(a.age>=animals[a.kind].days){a.ready=true;a.fed=false;a.age=0}}});addXP(1);refresh();draw();save();say('Hari '+st.day+' dimulai. Cuaca: '+st.weather+'. '+(rain?'Hujan menyiram tanaman otomatis.':grew+' tanaman tumbuh.'))}
 function move(dx,dy){st.player.dx=dx;st.player.dy=dy;st.player.x=Math.max(0,Math.min(COLS-1,st.player.x+dx));st.player.y=Math.max(0,Math.min(ROWS-1,st.player.y+dy));draw();save()}
 function key(e){var k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' ','enter'].includes(k))e.preventDefault();if(k==='arrowup'||k==='w')move(0,-1);else if(k==='arrowdown'||k==='s')move(0,1);else if(k==='arrowleft'||k==='a')move(-1,0);else if(k==='arrowright'||k==='d')move(1,0);else if(k===' '||k==='enter')action()}
 window.addEventListener('keydown',key);
+// Klik mouse / sentuh langsung pada petak kebun untuk memakai alat yang dipilih.
+cv.addEventListener('pointerdown',function(e){
+ if(worldMode!=='farm')return;
+ var rect=cv.getBoundingClientRect();
+ var scaleX=cv.width/rect.width,scaleY=cv.height/rect.height;
+ var px=(e.clientX-rect.left)*scaleX,py=(e.clientY-rect.top)*scaleY;
+ var gx=Math.floor(px/S),gy=Math.floor((py-64)/S);
+ if(gx<0||gx>=COLS||gy<0||gy>=ROWS)return;
+ e.preventDefault();
+ directPlotTarget={x:gx,y:gy};
+ action();
+ draw();
+ save(false);
+});
+
 document.querySelectorAll('[data-dir]').forEach(function(b){var vec={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},v=vec[b.dataset.dir],timer;function start(e){e.preventDefault();move(v[0],v[1]);timer=setInterval(function(){move(v[0],v[1])},180)}function stop(){clearInterval(timer)}b.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,stop)})});
 document.querySelectorAll('[data-tool]').forEach(function(b){b.onclick=function(){tool=b.dataset.tool;st.tool=tool;document.querySelectorAll('[data-tool]').forEach(function(x){x.classList.toggle('active',x===b)});say('Alat '+b.textContent+' dipilih. Dekati petak lalu tekan Spasi / Enter.');save()}});
 $('sell').onclick=sell;$('sleep').onclick=sleep;$('save').onclick=function(){save(true)};$('reset').onclick=function(){if(confirm('Mulai ulang kebun? Simpanan lama akan diganti.')){st=fresh();tool='hoe';refresh();draw();save();say('Kebun baru dimulai!')}};
@@ -198,7 +214,6 @@ function drawFarmDetails(){if(worldMode!=='farm')return;
  c.fillStyle='#6b9e9d';c.fillRect(39,67,22,17);c.fillRect(132,67,22,17);
  c.fillStyle='#f1cf82';c.fillRect(47,67,4,17);c.fillRect(39,73,22,4);c.fillRect(140,67,4,17);c.fillRect(132,73,22,4);
  c.fillStyle='#65412b';c.fillRect(79,62,31,41);c.fillStyle='#bd8750';c.fillRect(84,67,21,36);c.fillStyle='#f2d48d';c.fillRect(99,82,4,4);
- c.fillStyle='#fff0c5';c.font='bold 10px system-ui';c.textAlign='center';c.fillText('RUMAH PETANI',98,37);
  // Kolam besar di kanan atas dengan tepian batu dan tanaman air.
  c.fillStyle='rgba(42,54,31,.25)';c.fillRect(467,91,164,13);
  c.fillStyle='#796044';c.fillRect(463,22,169,79);c.fillStyle='#d3bd91';c.fillRect(469,27,157,67);
