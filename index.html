@@ -182,39 +182,48 @@ var chickens=[{x:115,y:115,phase:0},{x:510,y:135,phase:2},{x:555,y:315,phase:4}]
 function pixelFarmer(x,y){c.fillStyle='#563c2c';c.fillRect(x-9,y-19,18,5);c.fillStyle='#e8b84e';c.fillRect(x-11,y-23,22,5);c.fillStyle='#e7b58c';c.fillRect(x-7,y-16,14,10);c.fillStyle='#4d382e';c.fillRect(x-7,y-13,3,2);c.fillRect(x+4,y-13,3,2);c.fillStyle='#477eae';c.fillRect(x-9,y-6,18,13);c.fillStyle='#f0d36d';c.fillRect(x-3,y-5,6,9);c.fillStyle='#e7b58c';c.fillRect(x-13,y-4,4,10);c.fillRect(x+9,y-4,4,10);c.fillStyle='#60442f';c.fillRect(x-8,y+7,6,8);c.fillRect(x+2,y+7,6,8)}
 function pixelChicken(x,y,phase){var step=Math.sin(phase)>0?2:0;c.fillStyle='#f4e9ca';c.fillRect(x-9,y-6,17,12);c.fillRect(x+4,y-12,8,9);c.fillStyle='#e5a23c';c.fillRect(x+10,y-7,6,3);c.fillStyle='#d45a43';c.fillRect(x+5,y-15,5,4);c.fillStyle='#e1a33f';c.fillRect(x-5,y+6+step,3,5);c.fillRect(x+4,y+6-step,3,5);c.fillStyle='#3b3329';c.fillRect(x+8,y-9,2,2)}
 function drawFarmDetails(){if(worldMode!=='farm')return;
- // Bingkai dunia kebun: dekorasi ditempatkan di tepi agar petak tanaman tetap terlihat.
- // Rumah kayu di sudut kiri atas.
- c.fillStyle='#60452f';c.fillRect(12,17,137,43);
- c.fillStyle='#bd8150';c.fillRect(17,21,127,37);
- c.fillStyle='#e4b77c';c.fillRect(23,29,115,28);
- c.fillStyle='#814b3a';c.beginPath();c.moveTo(7,24);c.lineTo(80,0);c.lineTo(154,24);c.closePath();c.fill();
- c.fillStyle='#a96345';c.fillRect(17,21,127,7);
- c.fillStyle='#f6e4b8';c.fillRect(29,34,22,17);c.fillRect(109,34,22,17);
- c.fillStyle='#5e422f';c.fillRect(65,33,25,25);c.fillStyle='#d8a45f';c.fillRect(70,38,15,15);
- c.fillStyle='#f8e7bd';c.font='bold 9px system-ui';c.textAlign='center';c.fillText('RUMAH PETANI',80,15);
- // Kolam kecil di sudut kanan atas.
- c.fillStyle='#795638';c.fillRect(493,7,133,53);c.fillStyle='#c8a477';c.fillRect(498,10,123,47);
- c.fillStyle='#4e9fc0';c.fillRect(503,14,113,39);c.fillStyle='#79c7d9';c.fillRect(512,19,37,4);c.fillRect(570,39,30,4);
- c.fillStyle='#d8bd8b';c.fillRect(489,5,7,57);c.fillRect(624,5,7,57);
- c.font='17px serif';c.fillText('🪷',553,43);c.fillText('🌿',602,31);
- // Pagar kayu di area kosong bagian atas dan tepi bawah.
- c.fillStyle='#765137';c.fillRect(165,57,315,5);
- for(var fx=165;fx<=480;fx+=25){c.fillRect(fx,49,5,16)}
- c.fillStyle='#a8794d';c.fillRect(0,466,640,5);c.fillRect(0,475,640,5);
- for(var fy=0;fy<480;fy+=26){c.fillStyle='#805b3b';c.fillRect(0,fy,5,13);c.fillRect(635,fy,5,13)}
- // Batu pijakan dan bunga kecil di tepi kebun.
- c.fillStyle='#b9a17b';[[158,69],[482,69],[158,451],[482,451]].forEach(function(p){c.fillRect(p[0],p[1],13,8)});
- c.font='13px serif';c.textAlign='center';c.fillText('🌼',174,79);c.fillText('🌷',468,79);
- // Ayam kecil berkeliaran di antara petak.
+ // Dekorasi kebun pixel-art yang sengaja dibuat besar dan mudah terlihat.
+ // Jalan setapak batu dari rumah menuju kebun.
+ c.fillStyle='#9b7950';c.fillRect(0,116,640,22);c.fillRect(145,58,22,82);
+ c.fillStyle='#c6a477';for(var s=0;s<640;s+=34){c.fillRect(s+3,120,25,13)}for(var sy=65;sy<116;sy+=22)c.fillRect(149,sy,14,15);
+ // Rumah kayu besar dengan atap merah, jendela, pintu, dan cerobong.
+ c.fillStyle='rgba(42,54,31,.28)';c.fillRect(13,102,176,12);
+ c.fillStyle='#65432c';c.fillRect(12,39,174,68);
+ c.fillStyle='#b97846';c.fillRect(19,45,160,58);
+ c.fillStyle='#d69a5d';c.fillRect(26,53,146,48);
+ c.fillStyle='#7d4938';c.beginPath();c.moveTo(4,49);c.lineTo(98,2);c.lineTo(194,49);c.closePath();c.fill();
+ c.fillStyle='#a95d43';c.beginPath();c.moveTo(14,47);c.lineTo(98,9);c.lineTo(184,47);c.lineTo(176,53);c.lineTo(98,19);c.lineTo(22,53);c.closePath();c.fill();
+ c.fillStyle='#5a3928';c.fillRect(148,13,15,31);c.fillStyle='#d7b18a';c.fillRect(151,7,9,7);
+ c.fillStyle='#f5e4b6';c.fillRect(35,63,30,25);c.fillRect(128,63,30,25);
+ c.fillStyle='#6b9e9d';c.fillRect(39,67,22,17);c.fillRect(132,67,22,17);
+ c.fillStyle='#f1cf82';c.fillRect(47,67,4,17);c.fillRect(39,73,22,4);c.fillRect(140,67,4,17);c.fillRect(132,73,22,4);
+ c.fillStyle='#65412b';c.fillRect(79,62,31,41);c.fillStyle='#bd8750';c.fillRect(84,67,21,36);c.fillStyle='#f2d48d';c.fillRect(99,82,4,4);
+ c.fillStyle='#fff0c5';c.font='bold 10px system-ui';c.textAlign='center';c.fillText('RUMAH PETANI',98,37);
+ // Kolam besar di kanan atas dengan tepian batu dan tanaman air.
+ c.fillStyle='rgba(42,54,31,.25)';c.fillRect(467,91,164,13);
+ c.fillStyle='#796044';c.fillRect(463,22,169,79);c.fillStyle='#d3bd91';c.fillRect(469,27,157,67);
+ c.fillStyle='#398caf';c.fillRect(476,33,143,55);c.fillStyle='#68c2d5';c.fillRect(485,40,45,5);c.fillRect(557,68,48,4);c.fillRect(510,78,24,3);
+ c.fillStyle='#e3d3a5';c.fillRect(468,26,8,68);c.fillRect(618,26,8,68);c.fillRect(483,87,126,7);
+ c.font='23px serif';c.fillText('🪷',548,68);c.fillText('🌿',594,53);c.fillText('🐟',510,67);
+ // Pagar kayu dan gerbang kecil.
+ c.fillStyle='#70482f';c.fillRect(204,48,245,6);c.fillRect(204,94,245,6);
+ for(var fx=204;fx<=449;fx+=24){c.fillStyle='#81583a';c.fillRect(fx,40,6,67);c.fillStyle='#b88955';c.fillRect(fx+1,42,2,62)}
+ c.fillStyle='#9c7045';c.fillRect(300,87,48,15);c.fillStyle='#69452e';c.fillRect(300,85,5,22);c.fillRect(343,85,5,22);
+ // Pohon rindang di tepi kebun.
+ function farmTree(tx,ty){c.fillStyle='rgba(42,54,31,.2)';c.fillRect(tx-17,ty+18,36,7);c.fillStyle='#795035';c.fillRect(tx-5,ty-2,10,28);c.fillStyle='#286c3e';c.fillRect(tx-22,ty-27,44,35);c.fillStyle='#3f914c';c.fillRect(tx-17,ty-37,34,27);c.fillStyle='#73b95d';c.fillRect(tx-8,ty-31,13,12)}
+ farmTree(24,180);farmTree(615,180);farmTree(24,390);farmTree(615,390);
+ // Bunga dan batu hias di sepanjang tepi.
+ c.font='17px serif';c.fillText('🌼',185,165);c.fillText('🌷',452,165);c.fillText('🌻',190,438);c.fillText('🌼',450,438);
+ c.fillStyle='#b9a17b';[[170,176],[470,176],[170,421],[470,421]].forEach(function(p){c.fillRect(p[0],p[1],14,8)});
+ // Ayam berkeliaran dan petani pixel-art.
  chickens.forEach(function(ch){pixelChicken(ch.x,ch.y,ch.phase)});
- // Petani pixel-art dengan bayangan, tidak menutupi petak di bawahnya.
  var px=st.player.x*S+40,py=st.player.y*S+104;
- c.fillStyle='rgba(43,65,37,.22)';c.fillRect(px-10,py+13,20,4);
+ c.fillStyle='rgba(43,65,37,.28)';c.fillRect(px-12,py+13,24,5);
  pixelFarmer(px,py);
- // Papan nama kecil.
- c.fillStyle='rgba(255,248,232,.92)';c.fillRect(247,8,145,24);
- c.strokeStyle='#9b8159';c.strokeRect(247,8,145,24);
- c.fillStyle='#42633c';c.font='bold 11px system-ui';c.fillText('🌻 KEBUN CERIA',319,24);
+ // Papan nama kebun.
+ c.fillStyle='#62452e';c.fillRect(245,7,151,27);c.fillStyle='#f5e3b8';c.fillRect(249,10,143,21);
+ c.strokeStyle='#9b8159';c.strokeRect(249,10,143,21);
+ c.fillStyle='#42633c';c.font='bold 12px system-ui';c.fillText('🌻 KEBUN CERIA',320,25);
 }
 function animateLife(){if(worldMode==='farm'){chickens.forEach(function(ch,i){ch.phase+=.12;ch.x+=Math.sin(ch.phase*.7+i)*.45;ch.y+=Math.cos(ch.phase*.5+i)*.3;if(ch.x<165||ch.x>565)ch.x=300+i*35;if(ch.y<90||ch.y>420)ch.y=170+i*55});draw()}if(particles.length){particles=particles.filter(function(p){p.life--;p.y-=.7;return p.life>0});draw();particles.forEach(function(p){c.fillStyle=p.color;c.fillRect(p.x,p.y,4,4)})}}
 function burst(x,y,color){for(var n=0;n<9;n++)particles.push({x:x+(Math.random()-.5)*22,y:y+(Math.random()-.5)*15,life:18,color:color})}
