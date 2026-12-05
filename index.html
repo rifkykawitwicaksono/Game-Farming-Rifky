@@ -140,7 +140,7 @@ function craftRefresh(){
   if(st.adventure.wood<r.wood||st.adventure.stone<r.stone){say('Bahan belum cukup. Cari kayu di hutan atau batu di tambang.');return}
   st.adventure.wood-=r.wood;st.adventure.stone-=r.stone;st.adventure.crafted[r.id]++;
   addXP(r.id==='lamp'?8:3);refresh();save(false);say(r.name+' berhasil dibuat! Kamu bisa menjualnya untuk mendapat koin.');
- }};
+ }});
 }
 /* Area petualangan tambahan: hutan dan tambang. */
 var adventureDraw=draw;
