@@ -125,13 +125,20 @@ draw=function(){
   // Jembatan kayu melintasi sungai.
   c.fillStyle='#805638';c.fillRect(270,365,100,58);c.fillStyle='#c99559';c.fillRect(276,369,88,49);for(var bx=282;bx<365;bx+=18){c.fillStyle='#8e603d';c.fillRect(bx,369,5,49)}c.fillStyle='#70492f';c.fillRect(270,365,100,6);c.fillRect(270,417,100,6);
   // NPC dan papan pengumuman.
-  c.font='30px serif';c.textAlign='center';c.fillText('👩‍🌾',155,207);c.fillText('🧔',455,207);c.fillText('🧒',315,145);
-  c.font='12px system-ui';c.fillStyle='#294b32';c.fillText('Mira',155,224);c.fillText('Pak Tani',455,224);c.fillText('Beni',315,163);
+  // Warga desa bergerak mengikuti rutinitas harian di sekitar jalan.
+  var villageClock=visualTick*.012;
+  var miraX=145+Math.sin(villageClock)*38,miraY=207+Math.cos(villageClock*.8)*10;
+  var taniX=455+Math.sin(villageClock*.7+2)*30,taniY=207+Math.cos(villageClock*.9)*9;
+  var beniX=315+Math.sin(villageClock*1.2+4)*48,beniY=145+Math.cos(villageClock)*12;
+  c.font='30px serif';c.textAlign='center';c.fillText('👩‍🌾',miraX,miraY);c.fillText('🧔',taniX,taniY);c.fillText('🧒',beniX,beniY);
+  c.font='12px system-ui';c.fillStyle='#294b32';c.fillText('Mira',miraX,miraY+17);c.fillText('Pak Tani',taniX,taniY+17);c.fillText('Beni',beniX,beniY+17);
+  // Balon aktivitas kecil agar desa terasa hidup.
+  c.font='15px serif';c.fillText('💬',miraX+17,miraY-28);c.fillText('🌱',taniX+17,taniY-28);c.fillText('🎣',beniX+17,beniY-28);
   c.fillStyle='#795438';c.fillRect(390,255,35,45);c.fillStyle='#f7e8bd';c.fillRect(394,259,27,30);c.fillStyle='#704b34';c.font='bold 9px system-ui';c.fillText('MISI',407,277);
   // Ikan terlihat di air.
   c.font='22px serif';c.fillText('🐟',105,405);c.fillText('🐠',520,448);c.fillText('🐟',585,390);
   // Pemain.
-  var vx=st.player.x*S+40,vy=st.player.y*S+104;c.font='35px serif';c.fillText('🧑‍🌾',vx,vy+7);
+  var vx=st.player.x*S+40,vy=st.player.y*S+104;pixelFarmer(vx,vy);
   c.fillStyle='#fff8e8';c.fillRect(8,8,624,30);c.fillStyle='#355d39';c.font='bold 14px system-ui';c.fillText('🏘️ DESA KEBUN CERIA  •  Jelajahi, ngobrol, dan memancing',320,28);
  }
 };
