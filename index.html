@@ -311,8 +311,23 @@ function drawIsoFarm(){
  isoBuilding(105,116,66,42,38,'#d99b5c','#a96d43','#a94e3e');
  isoDiamond(536,135,130,72,'#b9d89a','#8db879');
  isoBuilding(536,119,78,48,43,'#e0b879','#a96d43','#76513a');
- // Kolam kecil dan pepohonan di pinggir peta.
- isoDiamond(570,215,82,43,'#5caec1','#d7d4a8');isoDiamond(570,211,68,34,'#78d2dc','#b9e6df');
+ // Kolam dengan tepian pasir, riak air, dan tanaman air.
+ isoDiamond(570,215,92,51,'#d4c28e','#a89468');isoDiamond(570,211,78,40,'#5caec1','#d7d4a8');isoDiamond(570,207,64,31,'#78d2dc','#b9e6df');
+ c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2;c.beginPath();c.moveTo(550,207);c.quadraticCurveTo(562,201,573,207);c.stroke();c.beginPath();c.moveTo(575,218);c.quadraticCurveTo(585,213,592,218);c.stroke();
+ c.font='14px serif';c.fillText('🪷',590,203);c.fillText('🌾',541,226);
+ // Pagar kayu rendah membingkai area hewan.
+ c.strokeStyle='#9a7048';c.lineWidth=4;c.lineCap='round';
+ [[456,151,552,151],[552,151,552,225],[456,151,456,225]].forEach(function(v){c.beginPath();c.moveTo(v[0],v[1]);c.lineTo(v[2],v[3]);c.stroke()});
+ c.strokeStyle='#d3a36c';c.lineWidth=2;
+ [[456,164,552,164],[456,209,552,209],[466,151,466,225],[542,151,542,225]].forEach(function(v){c.beginPath();c.moveTo(v[0],v[1]);c.lineTo(v[2],v[3]);c.stroke()});
+ [[456,151],[552,151],[456,225],[552,225]].forEach(function(v){c.fillStyle='#805637';c.fillRect(v[0]-3,v[1]-4,6,10);c.fillStyle='#c3925d';c.fillRect(v[0]-2,v[1]-4,4,3)});
+ // Bunga kecil dan batu pijakan memberi detail pada ruang kosong.
+ [[190,185],[215,345],[438,365],[604,285],[172,275],[470,270],[76,315],[590,385]].forEach(function(v,i){
+  c.fillStyle='#3f8747';c.beginPath();c.ellipse(v[0],v[1]+3,4,2,0,0,Math.PI*2);c.fill();
+  c.font='12px serif';c.textAlign='center';c.fillText(i%3===0?'🌼':(i%3===1?'🌸':'🌷'),v[0],v[1]);
+ });
+ for(var z=0;z<6;z++){var sx=180+z*17,sy=395-z*7;isoDiamond(sx,sy,13,8,z%2?'#c8b48a':'#dfcda4','#b39f78')}
+
  [[35,220],[605,330],[82,390],[555,405]].forEach(function(p,i){
   var q=p[0],r=p[1];c.fillStyle='rgba(45,75,39,.18)';c.beginPath();c.ellipse(q,r+12,19,7,0,0,Math.PI*2);c.fill();
   c.fillStyle='#805334';c.fillRect(q-4,r-5,8,24);c.fillStyle=i%2?'#39874b':'#4d9b51';c.beginPath();c.arc(q,r-13,20,0,Math.PI*2);c.fill();c.fillStyle='#78bb5d';c.beginPath();c.arc(q-7,r-20,9,0,Math.PI*2);c.fill();
