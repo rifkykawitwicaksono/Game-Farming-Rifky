@@ -79,14 +79,37 @@ function questUpdate(){
 draw=function(){
  oldDraw();
  if(worldMode==='village'){
-  c.fillStyle='#b8d9a0';c.fillRect(0,0,640,480);
-  c.fillStyle='#e8c98f';c.fillRect(0,185,640,125);
-  c.fillStyle='#78b9d5';c.fillRect(0,350,640,130);
-  c.fillStyle='#d4b477';c.fillRect(0,370,640,12);
-  for(var i=0;i<3;i++){var hx=45+i*205;c.fillStyle='#b66d4d';c.fillRect(hx,90,125,95);c.fillStyle='#704b38';c.beginPath();c.moveTo(hx-12,92);c.lineTo(hx+62,35);c.lineTo(hx+138,92);c.fill();c.fillStyle='#f4e5bd';c.fillRect(hx+48,125,30,60);c.fillRect(hx+12,112,24,24);c.fillRect(hx+88,112,24,24);}
-  c.font='bold 18px system-ui';c.fillStyle='#355d39';c.textAlign='center';c.fillText('DESA KEBUN CERIA',320,25);
-  c.font='34px serif';c.fillText('🧑‍🌾',320,255);c.font='28px serif';c.fillText('👩‍🌾',155,220);c.fillText('🧔',470,220);c.fillText('🧒',265,140);
-  c.font='13px system-ui';c.fillStyle='#355d39';c.fillText('Mira',155,238);c.fillText('Pak Tani',470,238);c.fillText('Sungai ikan 🐟',320,410);
+  // Latar desa top-down dengan jalur, rumah, pepohonan, sungai, dan jembatan.
+  c.clearRect(0,0,640,480);
+  c.fillStyle='#8fbd70';c.fillRect(0,0,640,480);
+  // Rumput berpola kotak pixel.
+  for(var gy=0;gy<12;gy++)for(var gx=0;gx<16;gx++){if((gx+gy)%3===0){c.fillStyle='rgba(225,245,177,.16)';c.fillRect(gx*40,gy*40,40,40)}}
+  // Sungai dan tepian.
+  c.fillStyle='#d8c28c';c.fillRect(0,350,640,130);
+  c.fillStyle='#58a9d0';c.fillRect(0,365,640,115);
+  c.fillStyle='#83cbe2';for(var wx=12;wx<640;wx+=70){c.fillRect(wx,382+(wx%3)*7,35,4);c.fillRect(wx+22,435,25,4)}
+  // Jalan utama dan cabang.
+  c.fillStyle='#d9b77d';c.fillRect(0,220,640,76);c.fillRect(280,110,76,260);
+  c.fillStyle='#c8a16a';for(var pxr=8;pxr<640;pxr+=42){c.fillRect(pxr,254,22,5)}for(var pyr=120;pyr<355;pyr+=35){c.fillRect(314,pyr,5,18)}
+  // Pepohonan di sisi desa.
+  function tree(x,y){c.fillStyle='#795438';c.fillRect(x-5,y+13,10,24);c.fillStyle='#397d45';c.fillRect(x-19,y-8,38,28);c.fillStyle='#56a65a';c.fillRect(x-13,y-17,26,18);c.fillStyle='#8bc96c';c.fillRect(x-7,y-12,8,7)}
+  tree(25,80);tree(205,55);tree(425,55);tree(610,95);tree(45,315);tree(590,320);
+  // Rumah warga.
+  function house(x,y,wall,roof,label){c.fillStyle='rgba(45,70,40,.2)';c.fillRect(x+7,y+65,132,12);c.fillStyle=wall;c.fillRect(x,y+28,132,68);c.fillStyle=roof;c.beginPath();c.moveTo(x-12,y+32);c.lineTo(x+66,y-22);c.lineTo(x+144,y+32);c.fill();c.fillStyle='#f5e6bd';c.fillRect(x+15,y+48,27,25);c.fillRect(x+90,y+48,27,25);c.fillStyle='#76513a';c.fillRect(x+54,y+55,26,41);c.fillStyle='#f6d477';c.fillRect(x+58,y+61,18,22);c.fillStyle='#fff2ce';c.font='bold 12px system-ui';c.textAlign='center';c.fillText(label,x+66,y+115)}
+  house(38,93,'#d78b60','#8f5142','RUMAH MIRA');
+  house(250,54,'#e4c17f','#a65e45','TOKO DESA');
+  house(470,98,'#c98b68','#754b43','RUMAH PAK TANI');
+  // Jembatan kayu melintasi sungai.
+  c.fillStyle='#805638';c.fillRect(270,365,100,58);c.fillStyle='#c99559';c.fillRect(276,369,88,49);for(var bx=282;bx<365;bx+=18){c.fillStyle='#8e603d';c.fillRect(bx,369,5,49)}c.fillStyle='#70492f';c.fillRect(270,365,100,6);c.fillRect(270,417,100,6);
+  // NPC dan papan pengumuman.
+  c.font='30px serif';c.textAlign='center';c.fillText('👩‍🌾',155,207);c.fillText('🧔',455,207);c.fillText('🧒',315,145);
+  c.font='12px system-ui';c.fillStyle='#294b32';c.fillText('Mira',155,224);c.fillText('Pak Tani',455,224);c.fillText('Beni',315,163);
+  c.fillStyle='#795438';c.fillRect(390,255,35,45);c.fillStyle='#f7e8bd';c.fillRect(394,259,27,30);c.fillStyle='#704b34';c.font='bold 9px system-ui';c.fillText('MISI',407,277);
+  // Ikan terlihat di air.
+  c.font='22px serif';c.fillText('🐟',105,405);c.fillText('🐠',520,448);c.fillText('🐟',585,390);
+  // Pemain.
+  var vx=st.player.x*S+40,vy=st.player.y*S+104;c.font='35px serif';c.fillText('🧑‍🌾',vx,vy+7);
+  c.fillStyle='#fff8e8';c.fillRect(8,8,624,30);c.fillStyle='#355d39';c.font='bold 14px system-ui';c.fillText('🏘️ DESA KEBUN CERIA  •  Jelajahi, ngobrol, dan memancing',320,28);
  }
 };
 refresh=function(){oldRefresh();$('bag').innerHTML+=' <br>🐟 Ikan: <b>'+st.bag.fish+'</b>';questUpdate();};
