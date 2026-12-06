@@ -1,5 +1,7 @@
 name: Build Kebun Ceria
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
