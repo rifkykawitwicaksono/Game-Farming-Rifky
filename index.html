@@ -7,17 +7,17 @@
   <div class="brand"><span class="brand-mark">✿</span><div><strong>Kebun Ceria</strong><small>Desa yang tumbuh bersamamu</small></div></div>
   <div class="stats"><span>☀ Hari <b id="day">1</b></span><span>🪙 <b id="coins">120</b></span><span>⭐ Lv. <b id="level">1</b></span><span>🥚 <b id="eggs">0</b></span><span>🥛 <b id="milk">0</b></span></div>
 </header>
-<section class="game-frame"><div id="game"></div><div class="location-tag">🏡 Peternakan · Musim Semi</div><div class="touch-pad" aria-label="Kontrol gerak"><button data-direction="up" aria-label="Atas">▲</button><div><button data-direction="left" aria-label="Kiri">◀</button><button data-direction="down" aria-label="Bawah">▼</button><button data-direction="right" aria-label="Kanan">▶</button></div></div><div class="hint">WASD / tombol panah untuk bergerak · Klik petak kebun atau hewan untuk berinteraksi</div></section>
+<section class="game-frame"><div id="game"></div><div class="location-tag">🏡 Peternakan · Musim Semi</div><div class="touch-pad" aria-label="Kontrol gerak"><button data-direction="up" aria-label="Atas">▲</button><div><button data-direction="left" aria-label="Kiri">◀</button><button data-direction="down" aria-label="Bawah">▼</button><button data-direction="right" aria-label="Kanan">▶</button></div></div><div class="hint">WASD / tombol panah untuk bergerak · Dekati Budi lalu tekan E / Bicara untuk menjual hasil ternak</div></section>
 <nav class="toolbar" aria-label="Alat pertanian">
 <button class="tool active" data-tool="hoe"><span>⛏️</span><small>Cangkul</small></button>
 <button class="tool" data-tool="seed"><span>🌱</span><small>Benih</small></button>
 <button class="tool" data-tool="water"><span>💧</span><small>Siram</small></button>
 <button class="tool" data-tool="harvest"><span>🧺</span><small>Panen</small></button>
 <button class="tool" data-tool="hand"><span>✋</span><small>Tangan</small></button>
-<div class="toolbar-spacer"></div><button class="utility" id="next-day">🌙 Akhiri Hari</button><button class="utility" id="save">💾 Simpan</button><button class="utility" id="help">❔ Bantuan</button>
+<div class="toolbar-spacer"></div><button class="utility" id="interact">💬 Bicara / Jual</button><button class="utility" id="next-day">🌙 Akhiri Hari</button><button class="utility" id="save">💾 Simpan</button><button class="utility" id="help">❔ Bantuan</button>
 </nav>
 <footer><span>Versi pengembangan awal · 2D Pixel Art</span><span id="save-status">Progres tersimpan otomatis</span></footer>
 </main>
-<dialog id="help-dialog"><h2>Selamat datang di Kebun Ceria!</h2><p>Jelajahi kebun dengan tombol WASD, panah, atau tombol arah di layar HP. Pilih alat di bawah layar, lalu klik petak kebun untuk mengolah tanah, menanam, menyiram, dan memanen. Benih berharga 5 koin dan hasil panen memberi 18 koin.</p><button id="close-help">Mengerti</button></dialog>
+<dialog id="help-dialog"><h2>Selamat datang di Kebun Ceria!</h2><p>Jelajahi kebun dengan tombol WASD, panah, atau tombol arah di layar HP. Pilih alat di bawah layar, lalu klik petak kebun untuk mengolah tanah, menanam, menyiram, dan memanen. Benih berharga 5 koin dan hasil panen memberi 18 koin. Dekati Budi dan tekan E atau tombol Bicara/Jual untuk menjual semua telur (15 koin) dan susu (25 koin).</p><button id="close-help">Mengerti</button></dialog>
 <script type="module" src="/src/main.ts"></script>
 </body></html>
