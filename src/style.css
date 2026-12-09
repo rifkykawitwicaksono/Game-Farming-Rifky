@@ -147,3 +147,62 @@ footer{position:relative;z-index:5;display:flex!important;visibility:visible!imp
   .hud{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
+
+
+/* HUD redesign: susunan informasi rapi dan konsisten */
+.hud{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  padding:14px 16px!important;
+  min-height:0!important;
+  border-radius:16px;
+}
+.brand{
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  min-width:0!important;
+  margin:0!important;
+}
+.brand strong{display:block;font-size:20px;line-height:1.15}
+.brand small{display:block;margin-top:3px;font-size:11px;line-height:1.2}
+.stats{
+  display:grid!important;
+  grid-template-columns:repeat(9,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:7px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+.stats span{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:4px!important;
+  min-width:0!important;
+  min-height:38px!important;
+  padding:7px 5px!important;
+  border:1px solid #607e50!important;
+  border-radius:9px!important;
+  background:#1d392b!important;
+  color:#e9edcf!important;
+  font-size:12px!important;
+  line-height:1.15!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+}
+.stats span b{color:#ffe08a;font-size:13px;font-weight:900}
+@media(min-width:761px) and (max-width:1050px){
+ .stats{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+ .hud{gap:10px!important;padding:11px!important}
+ .brand strong{font-size:18px}
+ .brand small{font-size:10px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ .stats span{min-height:35px!important;padding:6px 3px!important;font-size:11px!important}
+ .stats span b{font-size:12px!important}
+}
