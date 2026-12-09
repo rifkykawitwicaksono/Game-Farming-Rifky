@@ -78,7 +78,37 @@ class Farm extends Phaser.Scene{
   this.hud();this.refreshInventory();this.saveGame();const el=document.querySelector('#save-status');if(el)el.textContent=message
  }
  makeVillager(){const sari=this.add.container(20*T+16,8*T+16).setDepth(8*T+41);sari.add(this.add.ellipse(0,8,18,7,0x30452a,.25));sari.add(this.add.rectangle(0,0,13,15,0xc66f8d).setStrokeStyle(1,0x74445a));sari.add(this.add.rectangle(0,-12,12,11,0xf0c59d).setStrokeStyle(1,0x8d654b));sari.add(this.add.rectangle(0,-19,16,5,0x694633));sari.add(this.add.rectangle(-2,-12,2,2,0x302a25));sari.add(this.add.rectangle(3,-12,2,2,0x302a25));sari.add(this.add.text(0,-30,'SARI',{fontFamily:'monospace',fontSize:'8px',color:'#fff4d0',stroke:'#59402b',strokeThickness:2}).setOrigin(.5));this.tiles.add(sari);sari.setSize(30,48).setInteractive();sari.on('pointerdown',()=>this.talkToSari());this.tweens.add({targets:sari,x:sari.x+12,duration:3000,yoyo:true,repeat:-1,ease:'Sine.easeInOut'});const c=this.add.container(16*T+16,8*T+16).setDepth(8*T+40);c.add(this.add.ellipse(0,8,18,7,0x30452a,.25));c.add(this.add.rectangle(0,0,13,15,0x557aa1).setStrokeStyle(1,0x314c68));c.add(this.add.rectangle(0,-12,12,11,0xe8b98d).setStrokeStyle(1,0x8d654b));c.add(this.add.rectangle(0,-19,16,5,0x6c4935));c.add(this.add.rectangle(-2,-12,2,2,0x302a25));c.add(this.add.rectangle(3,-12,2,2,0x302a25));c.add(this.add.text(0,-30,'BUDI',{fontFamily:'monospace',fontSize:'8px',color:'#fff4d0',stroke:'#59402b',strokeThickness:2}).setOrigin(.5));this.tiles.add(c);c.setSize(30,48).setInteractive();c.on('pointerdown',()=>this.talkToBudi());this.tweens.add({targets:c,x:c.x+14,duration:2600,yoyo:true,repeat:-1,ease:'Sine.easeInOut'});}
- house(x:number,y:number,w:string,r:string,label:string){const c=this.add.container(x*T+48,y*T+65).setDepth((y+3)*T);c.add(this.add.ellipse(0,44,125,22,0x2c452b,.25));c.add(this.add.rectangle(0,13,92,60,Phaser.Display.Color.HexStringToColor(w).color).setStrokeStyle(3,0x63472e));c.add(this.add.rectangle(0,-20,112,40,Phaser.Display.Color.HexStringToColor(r).color).setStrokeStyle(3,0x75432f));c.add(this.add.triangle(0,-20,-62,0,62,0,0,-40,Phaser.Display.Color.HexStringToColor(r).color).setStrokeStyle(3,0x75432f));for(const xw of [-27,27])c.add(this.add.rectangle(xw,12,18,21,0x9bd0d1).setStrokeStyle(2,0x69462f));c.add(this.add.rectangle(0,30,19,27,0x67442e));c.add(this.add.text(0,-88,label,{fontFamily:'monospace',fontSize:'10px',color:'#fff4d0',stroke:'#59402b',strokeThickness:3}).setOrigin(.5));this.tiles.add(c)}
+ house(x:number,y:number,w:string,r:string,label:string){
+  const c=this.add.container(x*T+48,y*T+65).setDepth((y+3)*T);
+  const wall=Phaser.Display.Color.HexStringToColor(w).color;
+  const roof=Phaser.Display.Color.HexStringToColor(r).color;
+  // Bayangan dan pondasi bangunan.
+  c.add(this.add.ellipse(0,46,132,22,0x2c452b,.28));
+  c.add(this.add.rectangle(0,16,100,62,wall).setStrokeStyle(4,0x63472e));
+  c.add(this.add.rectangle(0,43,106,7,0x795133));
+  // Satu bidang atap utuh: puncak, kedua sisi, dan lis bawah menyatu.
+  c.add(this.add.polygon(0,-19,[-66,18,0,-30,66,18,66,27,-66,27],roof).setStrokeStyle(4,0x75432f));
+  c.add(this.add.line(0,0,-57,-1,0,-27,0xefd096,3));
+  c.add(this.add.line(0,0,0,-27,57,-1,0xefd096,3));
+  // Lis tepi atap dan talang depan.
+  c.add(this.add.rectangle(0,8,136,6,0x75432f));
+  c.add(this.add.rectangle(0,6,132,3,0xd8b477));
+  // Dua jendela dengan bingkai dan palang.
+  for(const xw of [-29,29]){
+   c.add(this.add.rectangle(xw,15,21,25,0x69462f));
+   c.add(this.add.rectangle(xw,15,15,19,0x9bd0d1).setStrokeStyle(1,0xd7e9d9));
+   c.add(this.add.rectangle(xw,15,2,19,0x69462f));
+   c.add(this.add.rectangle(xw,15,15,2,0x69462f));
+  }
+  // Pintu, kusen, anak tangga, dan gagang.
+  c.add(this.add.rectangle(0,31,25,34,0x4d3429).setStrokeStyle(3,0x69462f));
+  c.add(this.add.rectangle(0,32,17,29,0x80543a));
+  c.add(this.add.circle(6,32,2,0xf0cf78));
+  c.add(this.add.rectangle(0,50,35,5,0xb58b58).setStrokeStyle(2,0x795133));
+  // Papan nama berada di atas atap, tidak menimpa bentuk bangunan.
+  c.add(this.add.text(0,-59,label,{fontFamily:'monospace',fontSize:'10px',color:'#fff4d0',stroke:'#59402b',strokeThickness:3}).setOrigin(.5));
+  this.tiles.add(c)
+ }
  tree(x:number,y:number,i:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+20);c.add(this.add.ellipse(0,13,31,12,0x284326,.25));c.add(this.add.rectangle(0,1,9,20,0x805335));c.add(this.add.circle(-7,-9,13,0x3f813e));c.add(this.add.circle(7,-12,14,0x4d9647));c.add(this.add.circle(0,-21,13,i%3===0?0x67a84d:0x5a9b46));this.tiles.add(c)}
  flower(x:number,y:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+5);c.add(this.add.ellipse(0,5,15,6,0x33502b,.2));c.add(this.add.circle(-3,0,3,0xf2c85e));c.add(this.add.circle(3,-2,3,0xf3e6d0));c.add(this.add.circle(0,-5,3,0xf08d91));this.tiles.add(c)}
  fence(x:number,y:number,vertical=false){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+15);if(vertical){c.add(this.add.rectangle(-5,0,4,36,0xd7b57a));c.add(this.add.rectangle(3,0,4,36,0xb58b58));c.add(this.add.rectangle(-1,-11,19,4,0x8c613d));c.add(this.add.rectangle(-1,11,19,4,0x8c613d));}else{c.add(this.add.rectangle(0,-5,36,4,0xd7b57a));c.add(this.add.rectangle(0,3,36,4,0xb58b58));c.add(this.add.rectangle(-11,-1,4,19,0x8c613d));c.add(this.add.rectangle(11,-1,4,19,0x8c613d));}this.tiles.add(c)}
