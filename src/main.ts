@@ -82,31 +82,69 @@ class Farm extends Phaser.Scene{
   const c=this.add.container(x*T+48,y*T+65).setDepth((y+3)*T);
   const wall=Phaser.Display.Color.HexStringToColor(w).color;
   const roof=Phaser.Display.Color.HexStringToColor(r).color;
-  // Bayangan dan pondasi bangunan.
-  c.add(this.add.ellipse(0,46,132,22,0x2c452b,.28));
-  c.add(this.add.rectangle(0,16,100,62,wall).setStrokeStyle(4,0x63472e));
-  c.add(this.add.rectangle(0,43,106,7,0x795133));
-  // Satu bidang atap utuh: puncak, kedua sisi, dan lis bawah menyatu.
-  c.add(this.add.polygon(0,-19,[-66,18,0,-30,66,18,66,27,-66,27],roof).setStrokeStyle(4,0x75432f));
-  c.add(this.add.line(0,0,-57,-1,0,-27,0xefd096,3));
-  c.add(this.add.line(0,0,0,-27,57,-1,0xefd096,3));
-  // Lis tepi atap dan talang depan.
-  c.add(this.add.rectangle(0,8,136,6,0x75432f));
-  c.add(this.add.rectangle(0,6,132,3,0xd8b477));
-  // Dua jendela dengan bingkai dan palang.
-  for(const xw of [-29,29]){
-   c.add(this.add.rectangle(xw,15,21,25,0x69462f));
-   c.add(this.add.rectangle(xw,15,15,19,0x9bd0d1).setStrokeStyle(1,0xd7e9d9));
-   c.add(this.add.rectangle(xw,15,2,19,0x69462f));
-   c.add(this.add.rectangle(xw,15,15,2,0x69462f));
+  const barn=label==='KANDANG';
+  // Bayangan, pondasi batu, dan badan bangunan.
+  c.add(this.add.ellipse(0,49,142,23,0x263e27,.32));
+  c.add(this.add.rectangle(0,43,112,9,0x8c7659).setStrokeStyle(2,0x594833));
+  c.add(this.add.rectangle(0,16,104,65,wall).setStrokeStyle(4,0x63472e));
+  // Papan dinding dan lis sudut.
+  for(const px of [-47,47])c.add(this.add.rectangle(px,17,5,61,0x704b35));
+  c.add(this.add.rectangle(0,-14,108,7,0x75432f));
+  c.add(this.add.rectangle(0,45,108,5,0x75432f));
+  // Atap pelana utuh, menutup badan bangunan dan menyatu pada kedua sisi.
+  c.add(this.add.polygon(0,-19,[-72,24,0,-34,72,24,72,32,-72,32],roof).setStrokeStyle(4,0x65402d));
+  // Garis genteng / papan atap mengikuti kemiringan.
+  for(const k of [-2,1,4]){
+   c.add(this.add.line(0,0,-62,k*7,0,-34+k*7,0xefd39b,.8));
+   c.add(this.add.line(0,0,0,-34+k*7,62,k*7,0xefd39b,.8));
   }
-  // Pintu, kusen, anak tangga, dan gagang.
-  c.add(this.add.rectangle(0,31,25,34,0x4d3429).setStrokeStyle(3,0x69462f));
-  c.add(this.add.rectangle(0,32,17,29,0x80543a));
-  c.add(this.add.circle(6,32,2,0xf0cf78));
-  c.add(this.add.rectangle(0,50,35,5,0xb58b58).setStrokeStyle(2,0x795133));
-  // Papan nama berada di atas atap, tidak menimpa bentuk bangunan.
-  c.add(this.add.text(0,-59,label,{fontFamily:'monospace',fontSize:'10px',color:'#fff4d0',stroke:'#59402b',strokeThickness:3}).setOrigin(.5));
+  c.add(this.add.rectangle(0,13,148,7,0x65402d));
+  c.add(this.add.rectangle(0,10,142,3,0xd8b477));
+  // Cerobong rumah atau ventilasi kandang.
+  if(barn){
+   c.add(this.add.rectangle(0,-27,19,16,0x75432f).setStrokeStyle(2,0x543727));
+   c.add(this.add.rectangle(0,-27,9,8,0x2f382d));
+  }else{
+   c.add(this.add.rectangle(-39,-49,13,30,0x9b6546).setStrokeStyle(2,0x62432f));
+   c.add(this.add.rectangle(-39,-62,18,5,0x68452f));
+   c.add(this.add.rectangle(-39,-55,13,3,0xb77b52));
+  }
+  if(barn){
+   // Pintu kandang ganda, palang silang, dan jendela loteng.
+   c.add(this.add.circle(0,-28,8,0xead49c).setStrokeStyle(2,0x75432f));
+   c.add(this.add.circle(0,-28,4,0x6c9c9b));
+   c.add(this.add.rectangle(0,28,52,37,0x70432f).setStrokeStyle(3,0x4b3027));
+   c.add(this.add.rectangle(-13,28,23,32,0xb8754b).setStrokeStyle(2,0x5a3829));
+   c.add(this.add.rectangle(13,28,23,32,0xb8754b).setStrokeStyle(2,0x5a3829));
+   c.add(this.add.rectangle(0,28,3,34,0x4b3027));
+   c.add(this.add.line(0,0,-22,14,-4,42,0xefd09a,3));
+   c.add(this.add.line(0,0,22,14,4,42,0xefd09a,3));
+   c.add(this.add.circle(-7,28,2,0xf1d18a));
+   c.add(this.add.circle(7,28,2,0xf1d18a));
+   c.add(this.add.rectangle(-31,16,17,20,0x9bd0d1).setStrokeStyle(3,0x69462f));
+   c.add(this.add.rectangle(31,16,17,20,0x9bd0d1).setStrokeStyle(3,0x69462f));
+  }else{
+   // Jendela rumah dengan bingkai, daun jendela, dan palang.
+   for(const xw of [-32,32]){
+    c.add(this.add.rectangle(xw,15,25,29,0x69462f));
+    c.add(this.add.rectangle(xw,15,17,21,0x9bd0d1).setStrokeStyle(1,0xd7e9d9));
+    c.add(this.add.rectangle(xw,15,2,21,0x69462f));
+    c.add(this.add.rectangle(xw,15,17,2,0x69462f));
+    c.add(this.add.rectangle(xw-15,15,5,30,0x9a6843));
+    c.add(this.add.rectangle(xw+15,15,5,30,0x9a6843));
+   }
+   // Pintu berpanel, gagang, dan teras kecil.
+   c.add(this.add.rectangle(0,30,27,38,0x4d3429).setStrokeStyle(3,0x69462f));
+   c.add(this.add.rectangle(0,30,19,31,0x80543a));
+   c.add(this.add.rectangle(0,20,15,2,0xb8895c));
+   c.add(this.add.rectangle(0,39,15,2,0xb8895c));
+   c.add(this.add.circle(7,31,2,0xf0cf78));
+   c.add(this.add.rectangle(0,51,43,6,0xb58b58).setStrokeStyle(2,0x795133));
+   c.add(this.add.rectangle(0,55,49,4,0x795133));
+  }
+  // Papan nama terpisah di atas bangunan, tidak menutupi atap.
+  c.add(this.add.rectangle(0,-72,barn?66:58,15,0x59402d,.85).setStrokeStyle(1,0xe4c58e));
+  c.add(this.add.text(0,-72,label,{fontFamily:'monospace',fontSize:'9px',color:'#fff4d0',stroke:'#59402b',strokeThickness:2}).setOrigin(.5));
   this.tiles.add(c)
  }
  tree(x:number,y:number,i:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+20);c.add(this.add.ellipse(0,13,31,12,0x284326,.25));c.add(this.add.rectangle(0,1,9,20,0x805335));c.add(this.add.circle(-7,-9,13,0x3f813e));c.add(this.add.circle(7,-12,14,0x4d9647));c.add(this.add.circle(0,-21,13,i%3===0?0x67a84d:0x5a9b46));this.tiles.add(c)}
