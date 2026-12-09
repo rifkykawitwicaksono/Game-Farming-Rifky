@@ -17,3 +17,35 @@
   .crop-picker{flex:1;min-width:220px}
   .crop-picker select{flex:1;max-width:none}
 }
+
+
+/* Perbaikan keterlihatan antarmuka dan ukuran area permainan */
+html,body{width:100%;min-height:100%;overflow-x:hidden}
+body{padding:clamp(8px,2vw,22px)!important}
+#game-shell{width:100%;max-width:1280px!important;margin:0 auto}
+.hud{position:relative;z-index:10;display:flex!important;visibility:visible!important;opacity:1!important;min-height:72px;flex-wrap:wrap}
+.brand,.stats{visibility:visible!important;opacity:1!important}
+.stats{margin-left:auto;justify-content:flex-end}
+.game-frame{width:100%;height:clamp(380px,66vh,680px);min-height:380px}
+#game{display:block!important;width:100%!important;height:100%!important;min-height:0!important}
+#game canvas{display:block!important;width:100%!important;height:100%!important;max-width:100%}
+.toolbar{position:relative;z-index:10;display:flex!important;visibility:visible!important;opacity:1!important;width:100%;min-height:72px;align-items:center;justify-content:flex-start;flex-wrap:wrap;overflow:visible}
+.toolbar .tool,.toolbar .utility{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;gap:5px;min-height:42px;flex:0 0 auto}
+.toolbar .tool{flex-direction:column;min-width:76px}
+.toolbar .utility{min-width:90px}
+.toolbar .crop-picker{display:flex!important;visibility:visible!important;min-height:42px}
+.toolbar-spacer{display:none!important}
+footer{position:relative;z-index:5;display:flex!important;visibility:visible!important;opacity:1!important;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){
+ body{padding:7px!important}
+ .hud{gap:9px;padding:10px!important}
+ .brand strong{font-size:17px}
+ .stats{margin:0;justify-content:flex-start;gap:5px}
+ .stats span{flex:1 1 28%;padding:6px 5px;font-size:11px}
+ .game-frame{height:60vh;min-height:360px}
+ .toolbar{gap:6px;padding:8px!important}
+ .toolbar .tool{flex:1 1 17%;min-width:55px;padding:6px 3px}
+ .toolbar .utility{flex:1 1 28%;min-width:0;padding:9px 5px;font-size:12px}
+ .toolbar .crop-picker{flex:1 1 100%;min-width:100%}
+ footer{font-size:10px}
+}
