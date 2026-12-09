@@ -49,3 +49,6 @@ footer{position:relative;z-index:5;display:flex!important;visibility:visible!imp
  .toolbar .crop-picker{flex:1 1 100%;min-width:100%}
  footer{font-size:10px}
 }
+
+/* Panel memancing yang selalu terlihat */
+.fishing-panel{position:absolute;z-index:3;top:13px;right:13px;display:flex;flex-direction:column;gap:3px;max-width:260px;padding:10px 13px;border:2px solid #78935b;border-radius:11px;background:#203b2dee;color:#fff4d0;font-size:12px;box-shadow:0 3px #15271f;pointer-events:none}.fishing-panel strong{font-size:16px;color:#ffdc79}.fishing-panel span{font-size:10px;line-height:1.35;color:#dce7c8}.fishing-panel.ready{border-color:#ffe08a;background:#365c3dee;box-shadow:0 0 0 3px #f5d47755,0 3px #15271f}@media(max-width:600px){.fishing-panel{top:58px;right:8px;max-width:185px;padding:7px 9px}.fishing-panel span{font-size:9px}}
