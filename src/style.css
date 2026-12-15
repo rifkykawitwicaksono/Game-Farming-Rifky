@@ -18,6 +18,11 @@ button,select{font:inherit}
 
 /* HUD: judul di atas, statistik dalam kisi yang konsisten */
 .hud{
+  position:relative;
+  z-index:30;
+  isolation:isolate;
+  visibility:visible;
+  opacity:1;
   display:flex;
   flex-direction:column;
   align-items:stretch;
@@ -55,12 +60,13 @@ button,select{font:inherit}
 
 /* Area permainan */
 .game-frame{
-  position:relative;width:100%;height:clamp(380px,66vh,680px);
+  position:relative;z-index:1;width:100%;height:clamp(380px,66vh,680px);
   min-height:380px;overflow:hidden;
   border:5px solid #795637;border-radius:15px;background:#82b85c;
   box-shadow:0 8px #13251d,0 15px 35px #0b1912aa;
 }
-#game{display:block;width:100%;height:100%;min-height:0}
+#game{position:relative;z-index:1;display:block;width:100%;height:100%;min-height:0}
+#game canvas{position:relative;z-index:1}
 #game canvas{display:block;width:100%;height:100%;max-width:100%;image-rendering:pixelated}
 .location-tag,.hint{
   position:absolute;z-index:2;pointer-events:none;
