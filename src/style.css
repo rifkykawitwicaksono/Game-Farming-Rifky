@@ -1,208 +1,187 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap');
-:root{font-family:Nunito,system-ui,sans-serif;color:#f7f3df;background:#182b22}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#365744,#1c3328 58%,#15271f);padding:22px}#game-shell{max-width:1120px;margin:auto}.hud{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;padding:13px 18px;background:#294b36;border:3px solid #52734a;border-radius:15px;box-shadow:0 5px #15271f,inset 0 1px #78925a}.brand{display:flex;align-items:center;gap:11px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#f3c96b;color:#49613c;font-size:28px;box-shadow:inset 0 -4px #d49d4c}.brand strong{display:block;font-size:19px}.brand small{color:#c6d4b3;font-size:11px}.stats{display:flex;gap:9px;flex-wrap:wrap}.stats span{padding:8px 12px;border-radius:10px;background:#1d392b;border:1px solid #58744c;color:#e8edce;font-weight:700;font-size:13px}.stats b{color:#ffdc79}.game-frame{position:relative;overflow:hidden;border:5px solid #795637;border-radius:15px;background:#82b85c;box-shadow:0 8px #13251d,0 15px 35px #0b1912aa;min-height:360px}#game{width:100%;height:min(68vh,650px);min-height:360px}#game canvas{display:block;image-rendering:pixelated}.location-tag,.hint{position:absolute;z-index:2;background:#203b2ddd;border:2px solid #79935b;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:800;pointer-events:none}.location-tag{top:13px;left:13px}.hint{bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#e3e8c9;font-size:11px}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:15px;padding:10px;background:#294b36;border:3px solid #52734a;border-radius:15px;box-shadow:0 5px #13251d}.tool,.utility{font:inherit;cursor:pointer;color:#f8f1d7;border:2px solid #78905a;background:#3b6244;border-radius:10px;min-width:70px;padding:8px 9px}.tool span{display:block;font-size:23px}.tool small{display:block;font-size:10px;font-weight:800}.tool.active{background:#e9c66d;color:#493c24;border-color:#fff0a8;box-shadow:inset 0 -3px #c29347}.toolbar-spacer{flex:1}.utility{min-width:auto;padding:11px 13px;font-size:13px;font-weight:800}footer{display:flex;justify-content:space-between;color:#a9bea0;font-size:11px;padding:12px 4px}dialog{max-width:420px;border:3px solid #78905a;border-radius:16px;background:#294b36;color:#f7f3df;padding:24px;box-shadow:0 15px 60px #0009}dialog::backdrop{background:#07140dcc}dialog button{background:#e9c66d;color:#493c24;border:0;border-radius:9px;padding:10px 18px;font:inherit;font-weight:900}@media(max-width:650px){body{padding:9px}.hud{padding:10px;align-items:flex-start;flex-direction:column}.stats{width:100%}.stats span{flex:1;text-align:center;padding:7px 5px;font-size:11px}#game{height:62vh;min-height:340px}.toolbar{gap:5px;padding:7px;flex-wrap:wrap}.tool{flex:1;min-width:52px;padding:6px 3px}.tool span{font-size:20px}.toolbar-spacer{display:none}.utility{flex:1;padding:9px 5px}.hint{font-size:9px;max-width:90%;white-space:normal;text-align:center}.location-tag{font-size:10px}}
-.touch-pad{display:none;position:absolute;z-index:4;right:14px;bottom:48px;gap:5px;flex-direction:column;align-items:center;touch-action:none;user-select:none}.touch-pad>div{display:flex;gap:5px}.touch-pad button{width:43px;height:43px;border:2px solid #d8c18a;border-radius:11px;background:#294b36dd;color:#fff4d0;font-size:18px;font-weight:900;box-shadow:0 3px #14271d;touch-action:none;user-select:none}.touch-pad button.pressed{background:#e9c66d;color:#493c24;transform:translateY(2px);box-shadow:0 1px #14271d}
-@media(hover:none),(max-width:760px){.touch-pad{display:flex}.hint{left:12px;right:auto;bottom:12px;transform:none;max-width:58%;white-space:normal;text-align:left}}
 
-.shop-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px;margin:10px 0;border:1px solid #78905a;border-radius:10px;background:#1d392b}.shop-row button{cursor:pointer;min-width:70px}#inventory-content{min-width:230px;padding:8px 0}#inventory-content p{display:flex;justify-content:space-between;padding:8px 10px;margin:5px 0;border-radius:8px;background:#1d392b}dialog h2{margin-top:0}dialog button{cursor:pointer}
-.crop-picker{display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #78905a;border-radius:10px;background:#1d392b;color:#e8edce;font-size:12px;font-weight:800}.crop-picker select{max-width:190px;padding:7px;border:1px solid #78905a;border-radius:7px;background:#294b36;color:#fff4d0;font:inherit;font-size:11px}.crop-picker select:focus{outline:2px solid #e9c66d}@media(max-width:760px){.crop-picker{flex:1;min-width:100%;justify-content:space-between}.crop-picker select{flex:1;max-width:none}}
-
-/* Tata letak UI agar seluruh tombol tetap terlihat di layar desktop maupun HP */
-.toolbar{row-gap:9px}
-.toolbar-spacer{min-width:0}
-.tool,.utility{flex-shrink:0}
-.crop-picker{flex-shrink:0}
-@media(min-width:761px){
-  .toolbar{justify-content:flex-start}
-  .toolbar-spacer{display:none}
-  .crop-picker{flex:1;min-width:220px}
-  .crop-picker select{flex:1;max-width:none}
+:root{
+  font-family:Nunito,system-ui,sans-serif;
+  color:#f7f3df;
+  background:#182b22;
+  color-scheme:dark;
 }
-
-
-/* Perbaikan keterlihatan antarmuka dan ukuran area permainan */
-html,body{width:100%;min-height:100%;overflow-x:hidden}
-body{padding:clamp(8px,2vw,22px)!important}
-#game-shell{width:100%;max-width:1280px!important;margin:0 auto}
-.hud{position:relative;z-index:10;display:flex!important;visibility:visible!important;opacity:1!important;min-height:72px;flex-wrap:wrap}
-.brand,.stats{visibility:visible!important;opacity:1!important}
-.stats{margin-left:auto;justify-content:flex-end}
-.game-frame{width:100%;height:clamp(380px,66vh,680px);min-height:380px}
-#game{display:block!important;width:100%!important;height:100%!important;min-height:0!important}
-#game canvas{display:block!important;width:100%!important;height:100%!important;max-width:100%}
-.toolbar{position:relative;z-index:10;display:flex!important;visibility:visible!important;opacity:1!important;width:100%;min-height:72px;align-items:center;justify-content:flex-start;flex-wrap:wrap;overflow:visible}
-.toolbar .tool,.toolbar .utility{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;gap:5px;min-height:42px;flex:0 0 auto}
-.toolbar .tool{flex-direction:column;min-width:76px}
-.toolbar .utility{min-width:90px}
-.toolbar .crop-picker{display:flex!important;visibility:visible!important;min-height:42px}
-.toolbar-spacer{display:none!important}
-footer{position:relative;z-index:5;display:flex!important;visibility:visible!important;opacity:1!important;flex-wrap:wrap;gap:8px}
-@media(max-width:760px){
- body{padding:7px!important}
- .hud{gap:9px;padding:10px!important}
- .brand strong{font-size:17px}
- .stats{margin:0;justify-content:flex-start;gap:5px}
- .stats span{flex:1 1 28%;padding:6px 5px;font-size:11px}
- .game-frame{height:60vh;min-height:360px}
- .toolbar{gap:6px;padding:8px!important}
- .toolbar .tool{flex:1 1 17%;min-width:55px;padding:6px 3px}
- .toolbar .utility{flex:1 1 28%;min-width:0;padding:9px 5px;font-size:12px}
- .toolbar .crop-picker{flex:1 1 100%;min-width:100%}
- footer{font-size:10px}
+*{box-sizing:border-box}
+html,body{width:100%;min-height:100%;margin:0;overflow-x:hidden}
+body{
+  min-height:100vh;
+  padding:clamp(8px,2vw,22px);
+  background:radial-gradient(ellipse at 50% 0%,#365744,#1c3328 58%,#15271f);
 }
+button,select{font:inherit}
+#game-shell{width:100%;max-width:1280px;margin:0 auto}
 
-/* Panel memancing yang selalu terlihat */
-.fishing-panel{position:absolute;z-index:3;top:13px;right:13px;display:flex;flex-direction:column;gap:3px;max-width:260px;padding:10px 13px;border:2px solid #78935b;border-radius:11px;background:#203b2dee;color:#fff4d0;font-size:12px;box-shadow:0 3px #15271f;pointer-events:none}.fishing-panel strong{font-size:16px;color:#ffdc79}.fishing-panel span{font-size:10px;line-height:1.35;color:#dce7c8}.fishing-panel.ready{border-color:#ffe08a;background:#365c3dee;box-shadow:0 0 0 3px #f5d47755,0 3px #15271f}@media(max-width:600px){.fishing-panel{top:58px;right:8px;max-width:185px;padding:7px 9px}.fishing-panel span{font-size:9px}}
-
-
-/* Stage 7 UI correction: compact, stable HUD and non-overlapping toolbar */
+/* HUD: judul di atas, statistik dalam kisi yang konsisten */
 .hud{
-  display:grid!important;
-  grid-template-columns:minmax(190px,auto) minmax(0,1fr);
-  align-items:center;
-  gap:12px 18px;
-  padding:12px 16px;
-}
-.brand{min-width:0}
-.stats{
-  display:grid!important;
-  grid-template-columns:repeat(5,minmax(64px,1fr));
-  gap:6px;
-  width:100%;
-  min-width:0;
-  margin:0!important;
-}
-.stats span{
   display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  min-width:0;
-  white-space:nowrap;
-  padding:7px 6px;
-  font-size:12px;
-}
-.toolbar{
-  display:flex!important;
-  flex-wrap:wrap;
+  flex-direction:column;
   align-items:stretch;
-  gap:7px;
-}
-.toolbar .tool{
-  min-width:66px;
-  min-height:58px;
-  padding:5px 7px;
-}
-.toolbar .utility{
-  min-width:78px;
-  min-height:42px;
-  padding:8px 10px;
-}
-.toolbar .crop-picker{
-  flex:1 1 210px;
-  min-width:190px;
-}
-@media(max-width:760px){
-  .hud{
-    grid-template-columns:minmax(0,1fr);
-    gap:9px;
-    padding:10px!important;
-  }
-  .brand{justify-content:flex-start}
-  .stats{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:5px;
-  }
-  .stats span{
-    min-height:32px;
-    padding:6px 4px;
-    font-size:11px;
-  }
-  .toolbar{
-    display:grid!important;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:6px;
-    padding:8px!important;
-  }
-  .toolbar .tool{
-    width:100%;
-    min-width:0;
-    min-height:54px;
-    flex:none!important;
-  }
-  .toolbar .utility{
-    width:100%;
-    min-width:0;
-    min-height:40px;
-    flex:none!important;
-    font-size:11px;
-  }
-  .toolbar .crop-picker{
-    grid-column:1/-1;
-    width:100%;
-    min-width:0;
-    flex:none!important;
-  }
-}
-@media(min-width:761px) and (max-width:980px){
-  .hud{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-
-
-/* HUD redesign: susunan informasi rapi dan konsisten */
-.hud{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  gap:12px!important;
-  padding:14px 16px!important;
-  min-height:0!important;
+  gap:12px;
+  min-height:0;
+  margin:0 0 14px;
+  padding:14px 16px;
+  border:3px solid #52734a;
   border-radius:16px;
+  background:#294b36;
+  box-shadow:0 5px #15271f,inset 0 1px #78925a;
 }
-.brand{
-  display:flex!important;
-  align-items:center!important;
-  gap:10px!important;
-  min-width:0!important;
-  margin:0!important;
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{
+  display:grid;place-items:center;flex:0 0 42px;
+  width:42px;height:42px;border-radius:12px;
+  background:#f3c96b;color:#49613c;font-size:28px;
+  box-shadow:inset 0 -4px #d49d4c;
 }
 .brand strong{display:block;font-size:20px;line-height:1.15}
-.brand small{display:block;margin-top:3px;font-size:11px;line-height:1.2}
+.brand small{display:block;margin-top:3px;color:#c6d4b3;font-size:11px;line-height:1.2}
 .stats{
-  display:grid!important;
-  grid-template-columns:repeat(9,minmax(0,1fr))!important;
-  align-items:stretch!important;
-  gap:7px!important;
-  width:100%!important;
-  min-width:0!important;
-  margin:0!important;
+  display:grid;
+  grid-template-columns:repeat(9,minmax(0,1fr));
+  align-items:stretch;gap:7px;width:100%;min-width:0;margin:0;
 }
 .stats span{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:4px!important;
-  min-width:0!important;
-  min-height:38px!important;
-  padding:7px 5px!important;
-  border:1px solid #607e50!important;
-  border-radius:9px!important;
-  background:#1d392b!important;
-  color:#e9edcf!important;
-  font-size:12px!important;
-  line-height:1.15!important;
-  white-space:nowrap!important;
-  text-align:center!important;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  min-width:0;min-height:38px;padding:7px 5px;
+  border:1px solid #607e50;border-radius:9px;background:#1d392b;
+  color:#e9edcf;font-size:12px;line-height:1.15;
+  white-space:nowrap;text-align:center;
 }
 .stats span b{color:#ffe08a;font-size:13px;font-weight:900}
+
+/* Area permainan */
+.game-frame{
+  position:relative;width:100%;height:clamp(380px,66vh,680px);
+  min-height:380px;overflow:hidden;
+  border:5px solid #795637;border-radius:15px;background:#82b85c;
+  box-shadow:0 8px #13251d,0 15px 35px #0b1912aa;
+}
+#game{display:block;width:100%;height:100%;min-height:0}
+#game canvas{display:block;width:100%;height:100%;max-width:100%;image-rendering:pixelated}
+.location-tag,.hint{
+  position:absolute;z-index:2;pointer-events:none;
+  padding:7px 11px;border:2px solid #79935b;border-radius:9px;
+  background:#203b2ddd;font-size:12px;font-weight:800;
+}
+.location-tag{top:13px;left:13px}
+.hint{bottom:12px;left:50%;transform:translateX(-50%);color:#e3e8c9;font-size:11px;white-space:nowrap}
+.fishing-panel{
+  position:absolute;z-index:3;top:13px;right:13px;
+  display:flex;flex-direction:column;gap:3px;max-width:260px;
+  padding:10px 13px;border:2px solid #78935b;border-radius:11px;
+  background:#203b2dee;color:#fff4d0;font-size:12px;
+  box-shadow:0 3px #15271f;pointer-events:none;
+}
+.fishing-panel strong{color:#ffdc79;font-size:16px}
+.fishing-panel span{color:#dce7c8;font-size:10px;line-height:1.35}
+.fishing-panel.ready{border-color:#ffe08a;background:#365c3dee;box-shadow:0 0 0 3px #f5d47755,0 3px #15271f}
+
+/* Toolbar */
+.toolbar{
+  position:relative;z-index:10;
+  display:flex;align-items:stretch;justify-content:flex-start;flex-wrap:wrap;
+  gap:8px;margin-top:15px;padding:11px;
+  border:3px solid #52734a;border-radius:15px;
+  background:#294b36;box-shadow:0 5px #13251d;
+}
+.tool,.utility{
+  flex:0 0 auto;cursor:pointer;color:#f8f1d7;
+  border:2px solid #78905a;border-radius:10px;background:#3b6244;
+}
+.toolbar .tool{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-width:68px;min-height:58px;padding:6px 9px;
+}
+.tool span{display:block;font-size:22px;line-height:1.1}
+.tool small{display:block;font-size:10px;font-weight:800;line-height:1.1}
+.tool.active{border-color:#fff0a8;background:#e9c66d;color:#493c24;box-shadow:inset 0 -3px #c29347}
+.toolbar .utility{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:82px;min-height:42px;padding:8px 11px;font-size:12px;font-weight:800;
+}
+.crop-picker{
+  display:flex;align-items:center;gap:8px;flex:1 1 210px;min-width:190px;
+  padding:7px 9px;border:1px solid #78905a;border-radius:10px;
+  background:#1d392b;color:#e8edce;font-size:12px;font-weight:800;
+}
+.crop-picker select{
+  flex:1;min-width:0;max-width:none;padding:7px;
+  border:1px solid #78905a;border-radius:7px;
+  background:#294b36;color:#fff4d0;font-size:11px;
+}
+.crop-picker select:focus{outline:2px solid #e9c66d}
+.toolbar-spacer{display:none}
+
+/* Panel dan dialog */
+.shop-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin:10px 0;padding:11px;border:1px solid #78905a;
+  border-radius:10px;background:#1d392b;
+}
+.shop-row button{min-width:70px;cursor:pointer}
+#inventory-content{min-width:230px;padding:8px 0}
+#inventory-content p{
+  display:flex;justify-content:space-between;margin:5px 0;padding:8px 10px;
+  border-radius:8px;background:#1d392b;
+}
+dialog{
+  max-width:min(420px,calc(100vw - 24px));padding:24px;
+  border:3px solid #78905a;border-radius:16px;
+  background:#294b36;color:#f7f3df;box-shadow:0 15px 60px #0009;
+}
+dialog::backdrop{background:#07140dcc}
+dialog h2{margin-top:0}
+dialog button{
+  cursor:pointer;padding:10px 18px;border:0;border-radius:9px;
+  background:#e9c66d;color:#493c24;font-weight:900;
+}
+
+/* Kontrol sentuh */
+.touch-pad{
+  display:none;position:absolute;z-index:4;right:14px;bottom:48px;
+  flex-direction:column;align-items:center;gap:5px;
+  touch-action:none;user-select:none;
+}
+.touch-pad>div{display:flex;gap:5px}
+.touch-pad button{
+  width:43px;height:43px;border:2px solid #d8c18a;border-radius:11px;
+  background:#294b36dd;color:#fff4d0;font-size:18px;font-weight:900;
+  box-shadow:0 3px #14271d;touch-action:none;user-select:none;
+}
+.touch-pad button.pressed{transform:translateY(2px);background:#e9c66d;color:#493c24;box-shadow:0 1px #14271d}
+footer{
+  position:relative;z-index:5;display:flex;justify-content:space-between;flex-wrap:wrap;
+  gap:8px;padding:12px 4px;color:#a9bea0;font-size:11px;
+}
+
 @media(min-width:761px) and (max-width:1050px){
- .stats{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media(max-width:760px){
- .hud{gap:10px!important;padding:11px!important}
- .brand strong{font-size:18px}
- .brand small{font-size:10px}
- .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
- .stats span{min-height:35px!important;padding:6px 3px!important;font-size:11px!important}
- .stats span b{font-size:12px!important}
+  body{padding:7px}
+  .hud{gap:10px;padding:11px}
+  .brand strong{font-size:18px}
+  .brand small{font-size:10px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .stats span{min-height:35px;padding:6px 3px;font-size:11px}
+  .stats span b{font-size:12px}
+  .game-frame{height:60vh;min-height:360px}
+  .toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px}
+  .toolbar .tool{width:100%;min-width:0;min-height:54px;padding:6px 3px}
+  .toolbar .utility{width:100%;min-width:0;min-height:40px;padding:8px 4px;font-size:11px}
+  .toolbar .crop-picker{grid-column:1/-1;width:100%;min-width:0}
+  .hint{left:12px;right:auto;bottom:12px;transform:none;max-width:58%;white-space:normal;text-align:left;font-size:9px}
+  .location-tag{font-size:10px}
+  .fishing-panel{top:58px;right:8px;max-width:185px;padding:7px 9px}
+  .fishing-panel span{font-size:9px}
+  .touch-pad{display:flex}
+  footer{font-size:10px}
+}
+@media(max-width:380px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
