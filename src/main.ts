@@ -96,7 +96,7 @@ class Farm extends Phaser.Scene{
   c.add(this.add.rectangle(-53,16,4,62,0xd1a16a));
   c.add(this.add.rectangle(53,16,4,62,0xd1a16a));
   // Atap pelana utuh, menutup badan bangunan dan menyatu pada kedua sisi.
-  c.add(this.add.polygon(0,-19,[-72,24,0,-34,72,24,72,32,-72,32],roof).setStrokeStyle(4,0x65402d));
+  c.add(this.add.polygon(0,-19,[-72,24,0,-34,72,24,72,42,-72,42],roof).setStrokeStyle(4,0x65402d));
   // Garis genteng / papan atap mengikuti kemiringan.
   for(const k of [-2,1,4]){
    c.add(this.add.line(0,0,-62,k*7,0,-34+k*7,0xefd39b,.8));
@@ -165,8 +165,8 @@ class Farm extends Phaser.Scene{
  }
  tree(x:number,y:number,i:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+20);c.add(this.add.ellipse(0,13,31,12,0x284326,.25));c.add(this.add.rectangle(0,1,9,20,0x805335));c.add(this.add.circle(-7,-9,13,0x3f813e));c.add(this.add.circle(7,-12,14,0x4d9647));c.add(this.add.circle(0,-21,13,i%3===0?0x67a84d:0x5a9b46));this.tiles.add(c)}
  flower(x:number,y:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+5);c.add(this.add.ellipse(0,5,15,6,0x33502b,.2));c.add(this.add.circle(-3,0,3,0xf2c85e));c.add(this.add.circle(3,-2,3,0xf3e6d0));c.add(this.add.circle(0,-5,3,0xf08d91));this.tiles.add(c)}
- fence(x:number,y:number,vertical=false){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+15);if(vertical){c.add(this.add.rectangle(-5,0,4,36,0xd7b57a));c.add(this.add.rectangle(3,0,4,36,0xb58b58));c.add(this.add.rectangle(-1,-11,19,4,0x8c613d));c.add(this.add.rectangle(-1,11,19,4,0x8c613d));}else{c.add(this.add.rectangle(0,-5,36,4,0xd7b57a));c.add(this.add.rectangle(0,3,36,4,0xb58b58));c.add(this.add.rectangle(-11,-1,4,19,0x8c613d));c.add(this.add.rectangle(11,-1,4,19,0x8c613d));}this.tiles.add(c)}
- gate(x:number,y:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+18);c.add(this.add.rectangle(-15,-1,4,23,0x805334));c.add(this.add.rectangle(15,-1,4,23,0x805334));c.add(this.add.rectangle(0,-6,36,4,0xe0c18a));c.add(this.add.rectangle(0,2,36,4,0xb58b58));c.add(this.add.circle(10,-1,2,0xf4d16c));this.tiles.add(c)}
+ fence(x:number,y:number,vertical=false){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+15);if(vertical){c.add(this.add.rectangle(-5,0,4,42,0xd7b57a));c.add(this.add.rectangle(3,0,4,42,0xb58b58));c.add(this.add.rectangle(-1,-11,19,4,0x8c613d));c.add(this.add.rectangle(-1,11,19,4,0x8c613d));}else{c.add(this.add.rectangle(0,-5,42,4,0xd7b57a));c.add(this.add.rectangle(0,3,42,4,0xb58b58));c.add(this.add.rectangle(-11,-1,4,19,0x8c613d));c.add(this.add.rectangle(11,-1,4,19,0x8c613d));}this.tiles.add(c)}
+ gate(x:number,y:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+18);c.add(this.add.rectangle(-18,-1,5,25,0x805334));c.add(this.add.rectangle(18,-1,5,25,0x805334));c.add(this.add.rectangle(0,-7,42,5,0xe0c18a));c.add(this.add.rectangle(0,2,42,5,0xb58b58));c.add(this.add.rectangle(0,-2,32,2,0xefd09a));c.add(this.add.circle(13,-1,2,0xf4d16c));this.tiles.add(c)}
  makeFarmer(){
   const c=this.add.container();
   this.leftLeg=this.add.rectangle(-5,7,6,11,0x51413a).setStrokeStyle(1,0x302b27);
