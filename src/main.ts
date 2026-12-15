@@ -91,6 +91,10 @@ class Farm extends Phaser.Scene{
   for(const px of [-47,47])c.add(this.add.rectangle(px,17,5,61,0x704b35));
   c.add(this.add.rectangle(0,-14,108,7,0x75432f));
   c.add(this.add.rectangle(0,45,108,5,0x75432f));
+  // Tekstur papan dinding dan lis sudut agar fasad tidak polos.
+  for(const yy of [-5,7,39])c.add(this.add.rectangle(0,yy,98,2,barn?0x6b3e2d:0x9a6246,.55));
+  c.add(this.add.rectangle(-53,16,4,62,0xd1a16a));
+  c.add(this.add.rectangle(53,16,4,62,0xd1a16a));
   // Atap pelana utuh, menutup badan bangunan dan menyatu pada kedua sisi.
   c.add(this.add.polygon(0,-19,[-72,24,0,-34,72,24,72,32,-72,32],roof).setStrokeStyle(4,0x65402d));
   // Garis genteng / papan atap mengikuti kemiringan.
@@ -121,6 +125,10 @@ class Farm extends Phaser.Scene{
    c.add(this.add.line(0,0,22,14,4,42,0xefd09a,3));
    c.add(this.add.circle(-7,28,2,0xf1d18a));
    c.add(this.add.circle(7,28,2,0xf1d18a));
+   // Engsel pintu dan palung pakan di depan kandang.
+   for(const hx of [-23,23])c.add(this.add.rectangle(hx,18,3,7,0xead49c));
+   c.add(this.add.rectangle(0,54,66,10,0x8a613e).setStrokeStyle(2,0x543927));c.add(this.add.rectangle(0,49,60,4,0xd0a66d));
+   for(let hx=-24;hx<=24;hx+=12)c.add(this.add.line(0,0,hx,47,hx+5,53,0xead49c,1));
    c.add(this.add.rectangle(-31,16,17,20,0x9bd0d1).setStrokeStyle(3,0x69462f));
    c.add(this.add.rectangle(31,16,17,20,0x9bd0d1).setStrokeStyle(3,0x69462f));
   }else{
@@ -141,6 +149,14 @@ class Farm extends Phaser.Scene{
    c.add(this.add.circle(7,31,2,0xf0cf78));
    c.add(this.add.rectangle(0,51,43,6,0xb58b58).setStrokeStyle(2,0x795133));
    c.add(this.add.rectangle(0,55,49,4,0x795133));
+   // Kotak bunga di bawah jendela dan lampu teras.
+   for(const xw of [-32,32]){
+    c.add(this.add.rectangle(xw,34,27,8,0x805133).setStrokeStyle(2,0x563a2a));
+    c.add(this.add.circle(xw-7,27,3,0xe56f75));c.add(this.add.circle(xw,25,3,0xf0c85d));c.add(this.add.circle(xw+7,27,3,0xe56f75));
+   }
+   for(const lx of [-57,57]){c.add(this.add.rectangle(lx,1,4,15,0x60412d));c.add(this.add.rectangle(lx,-8,10,11,0xf2ce70).setStrokeStyle(2,0x68452f));c.add(this.add.rectangle(lx,-15,14,3,0x68452f));}
+   // Kotak surat di sisi kanan tangga.
+   c.add(this.add.rectangle(65,42,5,24,0x805133));c.add(this.add.rectangle(65,31,18,12,0xb65d43).setStrokeStyle(2,0x68452f));c.add(this.add.rectangle(65,29,11,2,0xe8c98c));
   }
   // Papan nama terpisah di atas bangunan, tidak menutupi atap.
   c.add(this.add.rectangle(0,-72,barn?66:58,15,0x59402d,.85).setStrokeStyle(1,0xe4c58e));
