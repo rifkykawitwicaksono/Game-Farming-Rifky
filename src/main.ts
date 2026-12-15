@@ -8,7 +8,7 @@ class Farm extends Phaser.Scene{
  create(){this.cameras.main.setBackgroundColor('#83b95c');this.tiles=this.add.container();this.makeTiles();this.makeWorld();this.makeButterflies();this.drawPlots();this.body=this.makeFarmer();this.farmer=this.add.container(512,410,[this.add.ellipse(0,10,20,8,0x243a24,.3),this.body]).setDepth(5000);this.arrows=this.input.keyboard!.createCursorKeys();this.keys=this.input.keyboard!.addKeys('W,A,S,D,SHIFT') as Record<string,Phaser.Input.Keyboard.Key>;this.interactKey=this.input.keyboard!.addKey(Phaser.Input.Keyboard.KeyCodes.E);document.querySelector('#interact')?.addEventListener('click',()=>this.talkToBudi());document.querySelector('#sari')?.addEventListener('click',()=>this.talkToSari());document.querySelector('#delivery')?.addEventListener('click',()=>this.openDelivery());document.querySelector('#claim-delivery')?.addEventListener('click',()=>this.claimDelivery());document.querySelector('#close-delivery')?.addEventListener('click',()=>document.querySelector<HTMLDialogElement>('#delivery-dialog')?.close());document.querySelector('#shop')?.addEventListener('click',()=>this.openShop());document.querySelector('#feed-animals')?.addEventListener('click',()=>this.feedAnimals());document.querySelector('#inventory')?.addEventListener('click',()=>this.openInventory());document.querySelector('#quest')?.addEventListener('click',()=>this.openQuest());document.querySelector('#claim-quest')?.addEventListener('click',()=>this.claimQuest());document.querySelector('#close-quest')?.addEventListener('click',()=>document.querySelector<HTMLDialogElement>('#quest-dialog')?.close());document.querySelector('#buy-seeds')?.addEventListener('click',()=>this.buySeeds(5,20));document.querySelector('#buy-seeds-large')?.addEventListener('click',()=>this.buySeeds(12,42));document.querySelector('#buy-feed')?.addEventListener('click',()=>this.buyFeed());document.querySelector('#buy-fertilizer')?.addEventListener('click',()=>this.buyFertilizer());document.querySelector('#close-shop')?.addEventListener('click',()=>document.querySelector<HTMLDialogElement>('#shop-dialog')?.close());document.querySelector('#close-inventory')?.addEventListener('click',()=>document.querySelector<HTMLDialogElement>('#inventory-dialog')?.close());this.cameras.main.startFollow(this.farmer,true,.09,.09);this.cameras.main.setBounds(0,0,W*T,H*T);this.cameras.main.setZoom(Math.min(1.02,Math.max(.72,this.scale.width/1120)));this.dayOverlay=this.add.rectangle(this.scale.width/2,this.scale.height/2,this.scale.width,this.scale.height,0x17264a,0).setScrollFactor(0).setDepth(999999).setOrigin(.5);this.scale.on('resize',(size:Phaser.Structs.Size)=>{this.cameras.main.setZoom(Math.min(1.02,Math.max(.72,this.scale.width/1120)));this.dayOverlay.setPosition(size.width/2,size.height/2).setSize(size.width,size.height)});document.querySelector('#next-day')?.addEventListener('click',()=>this.endDay());document.querySelector('#save')?.addEventListener('click',()=>{this.saveGame();const status=document.querySelector('#save-status');if(status)status.textContent='Berhasil disimpan'});document.querySelector<HTMLSelectElement>('#crop-choice')?.addEventListener('change',e=>{selectedCrop=(e.target as HTMLSelectElement).value as CropKind;const el=document.querySelector('#save-status');if(el)el.textContent='Pilihan tanaman: '+cropNames[selectedCrop]});this.input.on('pointerdown',(p:Phaser.Input.Pointer)=>this.clickWorld(p));this.time.addEvent({delay:12000,loop:true,callback:()=>this.saveGame()});this.hud()}
  makeTiles(){const g=this.make.graphics({x:0,y:0});const tile=(k:string,b:number,d:number)=>{g.clear();g.fillStyle(b);g.fillRect(0,0,32,32);g.fillStyle(d);for(let i=0;i<7;i++)g.fillRect((i*13+3)%29,(i*19+5)%29,2,2);g.lineStyle(1,0x315b37,.15);g.strokeRect(0,0,32,32);g.generateTexture(k,32,32)};tile('grass',0x83b95c,0x9bc96c);tile('grass2',0x79ad52,0x8fc263);tile('path',0xc9a66c,0xe0bf82);tile('soil',0x91613f,0x70472f);tile('water',0x4c9bc0,0x79c7d2);tile('tilled',0x9a6743,0xb27d50);g.destroy()}
  tile(x:number,y:number,k:string){this.tiles.add(this.add.image(x*T+16,y*T+16,k).setDepth(y*T))}
- makeWorld(){for(let y=0;y<H;y++)for(let x=0;x<W;x++)this.tile(x,y,(x===0||y===0||x===W-1||y===H-1||(x*7+y*11)%9===0)?'grass2':'grass');for(let x=3;x<38;x++)this.tile(x,10,'path');for(let y=5;y<25;y++)this.tile(15,y,'path');for(let x=5;x<12;x++)this.tile(x,5,'path');for(let y=2;y<6;y++)for(let x=24;x<30;x++)if((x-26.5)**2/11+(y-3.5)**2/5<1.35)this.tile(x,y,'water');for(let x=26;x<29;x++)this.tile(x,6,'path');for(let y=13;y<18;y++)for(let x=4;x<11;x++)this.tile(x,y,'soil');for(let x=31;x<38;x++)this.tile(x,10,'path');for(let y=8;y<10;y++)this.tile(34,y,'path');for(let y=11;y<19;y++)this.tile(34,y,'path');for(let y=18;y<=20;y++)this.tile(35,y,'path');this.tile(36,20,'path');this.tile(33,15,'path');this.house(7,3,'#b65d43','#e9bd75','RUMAH');this.house(21,14,'#8c493c','#d9a65e','KANDANG');this.makeAnimals();this.makeVillager();[[3,3],[4,7],[12,3],[18,4],[29,8],[28,18],[17,18],[2,16],[13,20],[25,20],[31,4],[36,5],[38,15],[37,22],[31,23],[5,24],[10,25],[27,23],[36,25]].forEach(([x,y],i)=>this.tree(x,y,i));[[5,8],[10,8],[19,8],[27,12],[2,12],[14,3],[30,15],[32,8],[37,9],[30,19],[38,20],[8,23]].forEach(([x,y])=>this.flower(x,y));for(let x=3;x<12;x++){this.fence(x,12);this.fence(x,18)}for(let y=12;y<=18;y++){this.fence(3,y,true);this.fence(12,y,true)}this.gate(7,12);this.makeExtraDecor();}
+ makeWorld(){for(let y=0;y<H;y++)for(let x=0;x<W;x++)this.tile(x,y,(x===0||y===0||x===W-1||y===H-1||(x*7+y*11)%9===0)?'grass2':'grass');for(let x=3;x<38;x++)this.tile(x,10,'path');for(let y=5;y<25;y++)this.tile(15,y,'path');for(let x=5;x<12;x++)this.tile(x,5,'path');for(let y=2;y<6;y++)for(let x=24;x<30;x++)if((x-26.5)**2/11+(y-3.5)**2/5<1.35)this.tile(x,y,'water');for(let x=26;x<29;x++)this.tile(x,6,'path');for(let y=13;y<18;y++)for(let x=4;x<11;x++)this.tile(x,y,'soil');for(let x=31;x<38;x++)this.tile(x,10,'path');for(let y=8;y<10;y++)this.tile(34,y,'path');for(let y=11;y<19;y++)this.tile(34,y,'path');for(let y=18;y<=20;y++)this.tile(35,y,'path');this.tile(36,20,'path');this.tile(33,15,'path');this.house(7,3,'#b65d43','#e9bd75','RUMAH');this.house(21,14,'#8c493c','#d9a65e','KANDANG');this.makeAnimals();this.makeVillager();[[3,3],[4,7],[12,3],[18,4],[29,8],[28,18],[17,18],[2,16],[13,20],[25,20],[31,4],[36,5],[38,15],[37,22],[31,23],[5,24],[10,25],[27,23],[36,25]].forEach(([x,y],i)=>this.tree(x,y,i));[[5,8],[10,8],[19,8],[27,12],[2,12],[14,3],[30,15],[32,8],[37,9],[30,19],[38,20],[8,23]].forEach(([x,y])=>this.flower(x,y));this.fencePerimeter();this.makeExtraDecor();}
 
  makeExtraDecor(){
   for(let y=19;y<=21;y++)this.tile(35,y,'path');const cave=this.add.container(36*T+16,21*T+16).setDepth(21*T+25);
@@ -119,7 +119,7 @@ class Farm extends Phaser.Scene{
   c.add(this.add.rectangle(0,43,112,9,0x8c7659).setStrokeStyle(2,0x594833));
   // Atap digambar lebih dahulu sebagai lapisan belakang, lalu dinding menutup
   // bagian bawahnya. Ini mencegah atap tampak melayang atau terputus.
-  c.add(this.add.polygon(0,-19,[-82,24,0,-46,82,24,82,62,-82,62],roof).setStrokeStyle(4,0x65402d));
+  c.add(this.add.polygon(0,-19,[-88,43,0,-58,88,43,88,52,-88,52],roof).setStrokeStyle(4,0x65402d));
   for(const k of [-2,1,4]){
    c.add(this.add.line(0,0,-66,k*7,0,-42+k*7,0xefd39b,.8));
    c.add(this.add.line(0,0,0,-42+k*7,66,k*7,0xefd39b,.8));
@@ -134,8 +134,8 @@ class Farm extends Phaser.Scene{
   c.add(this.add.rectangle(-53,16,4,62,0xd1a16a));
   c.add(this.add.rectangle(53,16,4,62,0xd1a16a));
   // Lis depan atap menutup sambungan atap dan dinding.
-  c.add(this.add.rectangle(0,13,164,9,0x65402d));
-  c.add(this.add.rectangle(0,8,156,3,0xd8b477));
+  c.add(this.add.rectangle(0,24,180,13,0x65402d).setStrokeStyle(2,0x4e3427));
+  c.add(this.add.rectangle(0,19,170,3,0xd8b477));
   // Cerobong rumah atau ventilasi kandang.
   if(barn){
    c.add(this.add.rectangle(0,-27,19,16,0x75432f).setStrokeStyle(2,0x543727));
@@ -197,6 +197,31 @@ class Farm extends Phaser.Scene{
  }
  tree(x:number,y:number,i:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+20);c.add(this.add.ellipse(0,13,31,12,0x284326,.25));c.add(this.add.rectangle(0,1,9,20,0x805335));c.add(this.add.circle(-7,-9,13,0x3f813e));c.add(this.add.circle(7,-12,14,0x4d9647));c.add(this.add.circle(0,-21,13,i%3===0?0x67a84d:0x5a9b46));this.tiles.add(c)}
  flower(x:number,y:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+5);c.add(this.add.ellipse(0,5,15,6,0x33502b,.2));c.add(this.add.circle(-3,0,3,0xf2c85e));c.add(this.add.circle(3,-2,3,0xf3e6d0));c.add(this.add.circle(0,-5,3,0xf08d91));this.tiles.add(c)}
+ fencePerimeter(){
+  const horizontal=(x1:number,x2:number,y:number)=>{
+   const left=x1*T+16,right=x2*T+16,mid=(left+right)/2,len=right-left+32;
+   const c=this.add.container(mid,y*T+16).setDepth(y*T+18);
+   c.add(this.add.rectangle(0,-5,len,7,0xd7b57a).setStrokeStyle(1,0x8c613d));
+   c.add(this.add.rectangle(0,3,len,7,0xb58b58).setStrokeStyle(1,0x805536));
+   for(let x=left-16;x<=right+16;x+=32)c.add(this.add.rectangle(x-mid,-1,6,25,0x8c613d).setStrokeStyle(1,0x65452f));
+   this.tiles.add(c);
+  };
+  const vertical=(x:number,y1:number,y2:number)=>{
+   const top=y1*T+16,bottom=y2*T+16,mid=(top+bottom)/2,len=bottom-top+32;
+   const c=this.add.container(x*T+16,mid).setDepth(mid+18);
+   c.add(this.add.rectangle(-5,0,7,len,0xd7b57a).setStrokeStyle(1,0x8c613d));
+   c.add(this.add.rectangle(3,0,7,len,0xb58b58).setStrokeStyle(1,0x805536));
+   for(let y=top-16;y<=bottom+16;y+=32)c.add(this.add.rectangle(-1,y-mid,25,6,0x8c613d).setStrokeStyle(1,0x65452f));
+   this.tiles.add(c);
+  };
+  // Pagar dibuat sebagai ruas panjang menyatu, bukan potongan per petak.
+  horizontal(3,6,12);
+  horizontal(8,12,12);
+  horizontal(3,12,18);
+  vertical(3,12,18);
+  vertical(12,12,18);
+  this.gate(7,12);
+ }
  fence(x:number,y:number,vertical=false){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+15);if(vertical){c.add(this.add.rectangle(-5,0,4,64,0xd7b57a));c.add(this.add.rectangle(3,0,4,64,0xb58b58));c.add(this.add.rectangle(-1,-11,19,4,0x8c613d));c.add(this.add.rectangle(-1,11,19,4,0x8c613d));}else{c.add(this.add.rectangle(0,-5,64,4,0xd7b57a));c.add(this.add.rectangle(0,3,64,4,0xb58b58));c.add(this.add.rectangle(-11,-1,4,19,0x8c613d));c.add(this.add.rectangle(11,-1,4,19,0x8c613d));}this.tiles.add(c)}
  gate(x:number,y:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+18);c.add(this.add.rectangle(-18,-1,5,25,0x805334));c.add(this.add.rectangle(18,-1,5,25,0x805334));c.add(this.add.rectangle(0,-7,64,5,0xe0c18a));c.add(this.add.rectangle(0,2,64,5,0xb58b58));c.add(this.add.rectangle(0,-2,48,2,0xefd09a));c.add(this.add.circle(13,-1,2,0xf4d16c));this.tiles.add(c)}
  makeFarmer(){
