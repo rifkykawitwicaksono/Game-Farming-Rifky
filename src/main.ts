@@ -11,7 +11,23 @@ class Farm extends Phaser.Scene{
  makeWorld(){for(let y=0;y<H;y++)for(let x=0;x<W;x++)this.tile(x,y,(x===0||y===0||x===W-1||y===H-1||(x*7+y*11)%9===0)?'grass2':'grass');for(let x=3;x<38;x++)this.tile(x,10,'path');for(let y=5;y<25;y++)this.tile(15,y,'path');for(let x=5;x<12;x++)this.tile(x,5,'path');for(let y=2;y<6;y++)for(let x=24;x<30;x++)if((x-26.5)**2/11+(y-3.5)**2/5<1.35)this.tile(x,y,'water');for(let x=26;x<29;x++)this.tile(x,6,'path');for(let y=13;y<18;y++)for(let x=4;x<11;x++)this.tile(x,y,'soil');for(let x=31;x<38;x++)this.tile(x,10,'path');for(let y=11;y<19;y++)this.tile(34,y,'path');this.house(7,3,'#b65d43','#e9bd75','RUMAH');this.house(21,14,'#8c493c','#d9a65e','KANDANG');this.makeAnimals();this.makeVillager();[[3,3],[4,7],[12,3],[18,4],[29,8],[28,18],[17,18],[2,16],[13,20],[25,20],[31,4],[36,5],[38,15],[37,22],[31,23],[5,24],[10,25],[27,23],[36,25]].forEach(([x,y],i)=>this.tree(x,y,i));[[5,8],[10,8],[19,8],[27,12],[2,12],[14,3],[30,15],[32,8],[37,9],[30,19],[38,20],[8,23]].forEach(([x,y])=>this.flower(x,y));for(let x=3;x<12;x++){this.fence(x,12);this.fence(x,18)}for(let y=12;y<=18;y++){this.fence(3,y,true);this.fence(12,y,true)}this.gate(7,12);this.makeExtraDecor();}
 
  makeExtraDecor(){
-  for(let y=19;y<=21;y++)this.tile(35,y,'path');const cave=this.add.container(36*T+16,21*T+16).setDepth(21*T+25);cave.add(this.add.ellipse(0,15,100,22,0x30492c,.4));cave.add(this.add.triangle(0,-8,-47,28,47,28,0,-42,0x777d75).setStrokeStyle(4,0x42483f));cave.add(this.add.triangle(0,5,-32,22,32,22,0,-25,0x343d3a).setStrokeStyle(3,0xb3aa91));cave.add(this.add.ellipse(0,13,38,8,0x202a2b,.9));cave.add(this.add.rectangle(-39,9,7,34,0x9b754b).setStrokeStyle(2,0x59442e));cave.add(this.add.rectangle(39,9,7,34,0x9b754b).setStrokeStyle(2,0x59442e));cave.add(this.add.text(0,34,'TAMBANG',{fontFamily:'monospace',fontSize:'9px',color:'#fff1cf',stroke:'#28332c',strokeThickness:3}).setOrigin(.5));this.tiles.add(cave);[[33,22,0xb96c48],[34,24,0x9aa8b7],[38,23,0x9c75b9]].forEach(([x,y,color])=>{const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+18);c.add(this.add.ellipse(0,6,24,8,0x30492c,.25));c.add(this.add.polygon(0,0,[0,-12,7,-3,4,8,-5,7,-9,-2],color as number).setStrokeStyle(2,0x5c554c));c.add(this.add.polygon(-2,-4,[-1,-8,2,-3,0,2],0xe6d9c0));this.tiles.add(c)});
+  for(let y=19;y<=21;y++)this.tile(35,y,'path');const cave=this.add.container(36*T+16,21*T+16).setDepth(21*T+25);
+  cave.add(this.add.ellipse(0,17,112,25,0x30492c,.42));
+  cave.add(this.add.triangle(0,-8,-52,31,52,31,0,-47,0x858b82).setStrokeStyle(4,0x42483f));
+  cave.add(this.add.triangle(0,-2,-39,28,39,28,0,-34,0xa5a99b).setStrokeStyle(2,0x666d63));
+  cave.add(this.add.triangle(0,7,-32,24,32,24,0,-25,0x343d3a).setStrokeStyle(3,0xb3aa91));
+  cave.add(this.add.ellipse(0,15,42,10,0x172122,.98));
+  cave.add(this.add.rectangle(-34,7,7,37,0x9b754b).setStrokeStyle(2,0x59442e));
+  cave.add(this.add.rectangle(34,7,7,37,0x9b754b).setStrokeStyle(2,0x59442e));
+  cave.add(this.add.rectangle(0,-22,70,7,0x9b754b).setStrokeStyle(2,0x59442e));
+  cave.add(this.add.rectangle(-25,-9,4,22,0x795b3d));
+  cave.add(this.add.rectangle(25,-9,4,22,0x795b3d));
+  cave.add(this.add.rectangle(0,-9,48,4,0x795b3d));
+  cave.add(this.add.circle(-19,25,5,0xb96c48).setStrokeStyle(1,0x674b3d));
+  cave.add(this.add.circle(-8,27,4,0x9aa8b7).setStrokeStyle(1,0x626b70));
+  cave.add(this.add.circle(17,26,5,0x9c75b9).setStrokeStyle(1,0x62516e));
+  cave.add(this.add.text(0,42,'TAMBANG',{fontFamily:'monospace',fontSize:'9px',color:'#fff1cf',stroke:'#28332c',strokeThickness:3}).setOrigin(.5));
+  this.tiles.add(cave);[[33,22,0xb96c48],[34,24,0x9aa8b7],[38,23,0x9c75b9]].forEach(([x,y,color])=>{const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+18);c.add(this.add.ellipse(0,6,24,8,0x30492c,.25));c.add(this.add.polygon(0,0,[0,-12,7,-3,4,8,-5,7,-9,-2],color as number).setStrokeStyle(2,0x5c554c));c.add(this.add.polygon(-2,-4,[-1,-8,2,-3,0,2],0xe6d9c0));this.tiles.add(c)});
   const bush=(x:number,y:number)=>{const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+12);c.add(this.add.ellipse(0,10,32,10,0x30492c,.2));c.add(this.add.circle(-8,0,10,0x477f3d));c.add(this.add.circle(4,-3,12,0x568f43));c.add(this.add.circle(13,2,8,0x3e7538));this.tiles.add(c)};
   const rock=(x:number,y:number)=>{const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+10);c.add(this.add.ellipse(0,8,28,9,0x30492c,.2));c.add(this.add.ellipse(0,0,22,15,0x929b8a).setStrokeStyle(2,0x687365));c.add(this.add.ellipse(-4,-4,8,4,0xb9c0ad,.7));this.tiles.add(c)};
   const bench=(x:number,y:number)=>{const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+14);c.add(this.add.rectangle(0,0,29,7,0x9a6840).setStrokeStyle(2,0x62452e));c.add(this.add.rectangle(-9,7,3,8,0x62452e));c.add(this.add.rectangle(9,7,3,8,0x62452e));this.tiles.add(c)};
