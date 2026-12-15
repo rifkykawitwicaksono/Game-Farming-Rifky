@@ -117,9 +117,8 @@ class Farm extends Phaser.Scene{
   // Bayangan, pondasi batu, dan badan bangunan.
   c.add(this.add.ellipse(0,49,142,23,0x263e27,.32));
   c.add(this.add.rectangle(0,43,112,9,0x8c7659).setStrokeStyle(2,0x594833));
-  // Garis bawah atap tepat bertemu sisi atas dinding (y lokal -16).
-  // Bentuk atap dibuat sebagai satu bidang utuh, bukan segitiga yang menggantung.
-  c.add(this.add.polygon(0,-19,[-88,3,0,-58,88,3,88,12,-88,12],roof).setStrokeStyle(4,0x65402d));
+  // Atap turun melewati garis atas dinding agar benar-benar bertumpuk.
+  c.add(this.add.polygon(0,-19,[-88,25,0,-58,88,25,88,34,-88,34],roof).setStrokeStyle(4,0x65402d));
   for(const k of [-2,1,4]){
    c.add(this.add.line(0,0,-66,k*7,0,-42+k*7,0xefd39b,.8));
    c.add(this.add.line(0,0,0,-42+k*7,66,k*7,0xefd39b,.8));
@@ -133,9 +132,10 @@ class Farm extends Phaser.Scene{
   for(const yy of [-5,7,39])c.add(this.add.rectangle(0,yy,98,2,barn?0x6b3e2d:0x9a6246,.55));
   c.add(this.add.rectangle(-53,16,4,62,0xd1a16a));
   c.add(this.add.rectangle(53,16,4,62,0xd1a16a));
-  // Lis depan atap menutup sambungan atap dan dinding.
-  c.add(this.add.rectangle(0,-14,180,13,0x65402d).setStrokeStyle(2,0x4e3427));
-  c.add(this.add.rectangle(0,-19,170,3,0xd8b477));
+
+  // Lis depan digambar paling akhir pada sambungan sehingga menutup celah.
+  c.add(this.add.rectangle(0,-9,184,18,0x65402d).setStrokeStyle(2,0x4e3427));
+  c.add(this.add.rectangle(0,-17,174,4,0xd8b477));
   // Cerobong rumah atau ventilasi kandang.
   if(barn){
    c.add(this.add.rectangle(0,-27,19,16,0x75432f).setStrokeStyle(2,0x543727));
