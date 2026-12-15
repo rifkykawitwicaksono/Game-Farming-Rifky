@@ -117,13 +117,24 @@ class Farm extends Phaser.Scene{
   // Bayangan, pondasi batu, dan badan bangunan.
   c.add(this.add.ellipse(0,49,142,23,0x263e27,.32));
   c.add(this.add.rectangle(0,43,112,9,0x8c7659).setStrokeStyle(2,0x594833));
-  // Atap turun melewati garis atas dinding agar benar-benar bertumpuk.
-  c.add(this.add.polygon(0,-19,[-88,25,0,-58,88,25,88,34,-88,34],roof).setStrokeStyle(4,0x65402d));
-  for(const k of [-2,1,4]){
-   c.add(this.add.line(0,0,-66,k*7,0,-42+k*7,0xefd39b,.8));
-   c.add(this.add.line(0,0,0,-42+k*7,66,k*7,0xefd39b,.8));
-  }
   c.add(this.add.rectangle(0,16,104,65,wall).setStrokeStyle(4,0x63472e));
+  // Atap digambar dengan Graphics pada koordinat lokal yang sama dengan dinding.
+  // Ini menghindari pergeseran origin bawaan Polygon GameObject.
+  const roofShape=this.add.graphics();
+  roofShape.fillStyle(roof,1);
+  roofShape.lineStyle(4,0x65402d,1);
+  roofShape.beginPath();
+  roofShape.moveTo(-88,-13);
+  roofShape.lineTo(0,-96);
+  roofShape.lineTo(88,-13);
+  roofShape.lineTo(88,-4);
+  roofShape.lineTo(-88,-4);
+  roofShape.closePath();
+  roofShape.fillPath();
+  roofShape.strokePath();
+  c.add(roofShape);
+  c.add(this.add.line(0,0,-61,-23,-8,-73,0xefd39b,.8));
+  c.add(this.add.line(0,0,7,-73,61,-23,0xefd39b,.8));
   // Papan dinding dan lis sudut.
   for(const px of [-47,47])c.add(this.add.rectangle(px,17,5,61,0x704b35));
   c.add(this.add.rectangle(0,-14,108,7,0x75432f));
