@@ -119,7 +119,7 @@ class Farm extends Phaser.Scene{
   c.add(this.add.rectangle(0,43,112,9,0x8c7659).setStrokeStyle(2,0x594833));
   // Atap digambar lebih dahulu sebagai lapisan belakang, lalu dinding menutup
   // bagian bawahnya. Ini mencegah atap tampak melayang atau terputus.
-  c.add(this.add.polygon(0,-19,[-76,24,0,-42,76,24,76,60,-76,60],roof).setStrokeStyle(4,0x65402d));
+  c.add(this.add.polygon(0,-19,[-82,24,0,-46,82,24,82,62,-82,62],roof).setStrokeStyle(4,0x65402d));
   for(const k of [-2,1,4]){
    c.add(this.add.line(0,0,-66,k*7,0,-42+k*7,0xefd39b,.8));
    c.add(this.add.line(0,0,0,-42+k*7,66,k*7,0xefd39b,.8));
@@ -134,8 +134,8 @@ class Farm extends Phaser.Scene{
   c.add(this.add.rectangle(-53,16,4,62,0xd1a16a));
   c.add(this.add.rectangle(53,16,4,62,0xd1a16a));
   // Lis depan atap menutup sambungan atap dan dinding.
-  c.add(this.add.rectangle(0,13,148,7,0x65402d));
-  c.add(this.add.rectangle(0,10,142,3,0xd8b477));
+  c.add(this.add.rectangle(0,13,164,9,0x65402d));
+  c.add(this.add.rectangle(0,8,156,3,0xd8b477));
   // Cerobong rumah atau ventilasi kandang.
   if(barn){
    c.add(this.add.rectangle(0,-27,19,16,0x75432f).setStrokeStyle(2,0x543727));
@@ -197,8 +197,8 @@ class Farm extends Phaser.Scene{
  }
  tree(x:number,y:number,i:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+20);c.add(this.add.ellipse(0,13,31,12,0x284326,.25));c.add(this.add.rectangle(0,1,9,20,0x805335));c.add(this.add.circle(-7,-9,13,0x3f813e));c.add(this.add.circle(7,-12,14,0x4d9647));c.add(this.add.circle(0,-21,13,i%3===0?0x67a84d:0x5a9b46));this.tiles.add(c)}
  flower(x:number,y:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+5);c.add(this.add.ellipse(0,5,15,6,0x33502b,.2));c.add(this.add.circle(-3,0,3,0xf2c85e));c.add(this.add.circle(3,-2,3,0xf3e6d0));c.add(this.add.circle(0,-5,3,0xf08d91));this.tiles.add(c)}
- fence(x:number,y:number,vertical=false){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+15);if(vertical){c.add(this.add.rectangle(-5,0,4,48,0xd7b57a));c.add(this.add.rectangle(3,0,4,48,0xb58b58));c.add(this.add.rectangle(-1,-11,19,4,0x8c613d));c.add(this.add.rectangle(-1,11,19,4,0x8c613d));}else{c.add(this.add.rectangle(0,-5,48,4,0xd7b57a));c.add(this.add.rectangle(0,3,48,4,0xb58b58));c.add(this.add.rectangle(-11,-1,4,19,0x8c613d));c.add(this.add.rectangle(11,-1,4,19,0x8c613d));}this.tiles.add(c)}
- gate(x:number,y:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+18);c.add(this.add.rectangle(-18,-1,5,25,0x805334));c.add(this.add.rectangle(18,-1,5,25,0x805334));c.add(this.add.rectangle(0,-7,48,5,0xe0c18a));c.add(this.add.rectangle(0,2,48,5,0xb58b58));c.add(this.add.rectangle(0,-2,32,2,0xefd09a));c.add(this.add.circle(13,-1,2,0xf4d16c));this.tiles.add(c)}
+ fence(x:number,y:number,vertical=false){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+15);if(vertical){c.add(this.add.rectangle(-5,0,4,64,0xd7b57a));c.add(this.add.rectangle(3,0,4,64,0xb58b58));c.add(this.add.rectangle(-1,-11,19,4,0x8c613d));c.add(this.add.rectangle(-1,11,19,4,0x8c613d));}else{c.add(this.add.rectangle(0,-5,64,4,0xd7b57a));c.add(this.add.rectangle(0,3,64,4,0xb58b58));c.add(this.add.rectangle(-11,-1,4,19,0x8c613d));c.add(this.add.rectangle(11,-1,4,19,0x8c613d));}this.tiles.add(c)}
+ gate(x:number,y:number){const c=this.add.container(x*T+16,y*T+16).setDepth(y*T+18);c.add(this.add.rectangle(-18,-1,5,25,0x805334));c.add(this.add.rectangle(18,-1,5,25,0x805334));c.add(this.add.rectangle(0,-7,64,5,0xe0c18a));c.add(this.add.rectangle(0,2,64,5,0xb58b58));c.add(this.add.rectangle(0,-2,48,2,0xefd09a));c.add(this.add.circle(13,-1,2,0xf4d16c));this.tiles.add(c)}
  makeFarmer(){
   const c=this.add.container();
   this.leftLeg=this.add.rectangle(-5,7,6,11,0x51413a).setStrokeStyle(1,0x302b27);
