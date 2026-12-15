@@ -19,30 +19,45 @@ class Farm extends Phaser.Scene{
   [[2,8],[13,8],[30,8],[32,18],[38,11],[28,22],[8,22]].forEach(([x,y])=>bush(x,y));
   [[13,5],[19,6],[31,20],[38,24],[2,21]].forEach(([x,y])=>rock(x,y));
   bench(18,9);sign(13,9);
-  // Sumur batu dengan bibir, air, tiang, dan atap kecil.
+  // Sumur desa: bibir batu tebal, air, tiang penyangga, kerekan, dan ember.
   const well=this.add.container(31*T+16,15*T+16).setDepth(15*T+18);
-  well.add(this.add.ellipse(0,12,48,14,0x30492c,.28));
-  well.add(this.add.rectangle(0,2,38,25,0x9c8a6c).setStrokeStyle(3,0x655541));
-  well.add(this.add.rectangle(0,1,27,17,0x5b9eb4).setStrokeStyle(2,0x4c5c50));
-  well.add(this.add.ellipse(0,-9,42,13,0xc6b28d).setStrokeStyle(3,0x756247));
-  well.add(this.add.rectangle(-22,-22,5,31,0x795133));
-  well.add(this.add.rectangle(22,-22,5,31,0x795133));
-  well.add(this.add.rectangle(0,-39,53,6,0x9a6740).setStrokeStyle(2,0x62452e));
-  well.add(this.add.text(0,24,'SUMUR',{fontFamily:'monospace',fontSize:'8px',color:'#fff1d0',stroke:'#59402b',strokeThickness:3}).setOrigin(.5));
+  well.add(this.add.ellipse(0,15,58,17,0x30492c,.3));
+  well.add(this.add.rectangle(0,5,42,27,0x8b8e82).setStrokeStyle(3,0x596052));
+  well.add(this.add.rectangle(0,4,29,17,0x397f9b).setStrokeStyle(2,0x315a63));
+  well.add(this.add.ellipse(0,-8,46,15,0xc6b28d).setStrokeStyle(3,0x756247));
+  well.add(this.add.ellipse(0,-8,32,8,0x4c9fc0,.9));
+  for(const wx of [-25,25]){
+   well.add(this.add.rectangle(wx,-24,6,38,0x795133).setStrokeStyle(1,0x563b29));
+   well.add(this.add.rectangle(wx,-43,9,5,0xb98550));
+  }
+  well.add(this.add.rectangle(0,-43,58,7,0x9a6740).setStrokeStyle(2,0x62452e));
+  well.add(this.add.rectangle(0,-37,4,17,0x69452f));
+  well.add(this.add.rectangle(0,-29,3,13,0x4e4032));
+  well.add(this.add.rectangle(12,-20,10,11,0xb9874e).setStrokeStyle(2,0x65452f));
+  well.add(this.add.rectangle(12,-26,12,3,0x65452f));
+  well.add(this.add.text(0,27,'SUMUR DESA',{fontFamily:'monospace',fontSize:'8px',color:'#fff1d0',stroke:'#59402b',strokeThickness:3}).setOrigin(.5));
   this.tiles.add(well);
-  // Kios pasar yang lebih besar, dengan meja dagang, atap, dan peti hasil kebun.
+  // Pasar desa dengan kanopi kain, tiang, meja, keranjang, dan papan nama.
   const stall=this.add.container(34*T+16,7*T+16).setDepth(7*T+25);
-  stall.add(this.add.ellipse(0,18,66,15,0x30492c,.25));
-  stall.add(this.add.rectangle(0,4,58,23,0x9b6843).setStrokeStyle(3,0x68472e));
-  stall.add(this.add.rectangle(0,-16,68,10,0xc95e4d).setStrokeStyle(2,0x75432f));
-  stall.add(this.add.rectangle(-27,-8,5,28,0x795133));
-  stall.add(this.add.rectangle(27,-8,5,28,0x795133));
-  stall.add(this.add.rectangle(-15,13,15,10,0xc99a58).setStrokeStyle(2,0x795133));
-  stall.add(this.add.rectangle(7,13,15,10,0xc99a58).setStrokeStyle(2,0x795133));
-  stall.add(this.add.circle(-16,-1,5,0xd86b4f));
-  stall.add(this.add.circle(-5,-2,5,0xe8c45d));
-  stall.add(this.add.circle(8,-1,5,0x78a94f));
-  stall.add(this.add.text(0,-31,'PASAR DESA',{fontFamily:'monospace',fontSize:'9px',color:'#fff1d0',stroke:'#59402b',strokeThickness:3}).setOrigin(.5));
+  stall.add(this.add.ellipse(0,21,78,17,0x30492c,.28));
+  stall.add(this.add.rectangle(0,8,66,25,0x805235).setStrokeStyle(3,0x543927));
+  stall.add(this.add.rectangle(0,-5,72,7,0xd0a66d).setStrokeStyle(2,0x68472e));
+  for(const sx of [-32,32]){
+   stall.add(this.add.rectangle(sx,-12,5,42,0x795133).setStrokeStyle(1,0x563b29));
+   stall.add(this.add.rectangle(sx,-28,7,5,0xb98550));
+  }
+  stall.add(this.add.rectangle(0,-29,78,12,0xc95e4d).setStrokeStyle(2,0x75432f));
+  for(let sx=-30;sx<=30;sx+=20)stall.add(this.add.triangle(sx,-22,-8,0,8,0,0,9,0xe9c477));
+  stall.add(this.add.rectangle(-18,13,20,14,0xc99a58).setStrokeStyle(2,0x795133));
+  stall.add(this.add.rectangle(12,13,20,14,0xc99a58).setStrokeStyle(2,0x795133));
+  stall.add(this.add.ellipse(-18,6,16,8,0x9b6843));
+  stall.add(this.add.ellipse(12,6,16,8,0x9b6843));
+  stall.add(this.add.circle(-23,3,4,0xd86b4f));
+  stall.add(this.add.circle(-14,1,4,0xe8c45d));
+  stall.add(this.add.circle(8,2,4,0x78a94f));
+  stall.add(this.add.circle(17,1,4,0xd86b4f));
+  stall.add(this.add.rectangle(0,-42,77,13,0x65452f).setStrokeStyle(1,0xe4c58e));
+  stall.add(this.add.text(0,-42,'PASAR DESA',{fontFamily:'monospace',fontSize:'9px',color:'#fff1d0'}).setOrigin(.5));
   this.tiles.add(stall);
  }
  makeButterflies(){
